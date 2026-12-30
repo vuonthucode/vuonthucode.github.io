@@ -1,6 +1,6 @@
 # Cần cập nhật
 
-Máy tự ghi lúc 03:37 30/12/26 (giờ Việt Nam). Máy không sửa bài học. Khi chạy bảo trì hằng tháng thì đọc file này trước.
+Máy tự ghi lúc 10:00 30/12/26 (giờ Việt Nam). Máy không sửa bài học. Khi chạy bảo trì hằng tháng thì đọc file này trước.
 
 Đã soát 161 đường dẫn: 161 mở được, 0 hỏng, 0 chưa kiểm được.
 

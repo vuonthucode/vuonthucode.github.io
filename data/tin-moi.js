@@ -1,6 +1,6 @@
 // Máy tự ghi mỗi sáng thứ Hai bằng cong-cu/cap-nhat.mjs
 VTC.TIN={
- "capNhat": 1798576678314,
+ "capNhat": 1798599603299,
  "tin": [
   {
    "t": "Claude Code 2.1.358",
