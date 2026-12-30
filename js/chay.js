@@ -111,7 +111,7 @@ VTC.dichLoi=function(l,ma){let m=l.m||'',d=l.d>0?l.d:0,k;const D=(ma||'').split(
  else c='Máy gặp lỗi ở đây.';
  return{chu:c,dong:d,goc:m}};
 // --- soi lỗi HTML và CSS ---
-const TRONG=new Set('area base br col embed hr img input link meta source track wbr'.split(' ')),TUYY=new Set('li p option dt dd tr td th thead tbody tfoot colgroup html head body'.split(' '));
+const TRONG=new Set('area base br col embed hr img input link meta source track wbr'.split(' ')),TUYY=new Set('html head body'.split(' '))/* chuẩn HTML cho bỏ thẻ đóng của li, p, option... nhưng người mới cần tập đóng đủ nên app vẫn nhắc */,KHONG_LONG=new Set('li p option dt dd tr td th h1 h2 h3 h4 h5 h6 a button label select title'.split(' ')),HOP_LON=new Set('ul ol dl table'.split(' '));
 VTC.soiHtml=function(s){const dong=i=>s.slice(0,i).split('\n').length,ngan=[];let i=0;
  while((i=s.indexOf('<',i))>=0){if(s.startsWith('<!--',i)){const e=s.indexOf('-->',i);if(e<0)return{chu:'Ghi chú <!-- chưa có --> để đóng lại.',dong:dong(i)};i=e+3;continue}
   if(s[i+1]==='!'){i=s.indexOf('>',i);if(i<0)break;continue}
@@ -122,7 +122,11 @@ VTC.soiHtml=function(s){const dong=i=>s.slice(0,i).split('\n').length,ngan=[];le
   if(j>=s.length||s[j]==='<')return{chu:`Thẻ ${k[1]?'</':'<'}${t} đang thiếu dấu > ở cuối.`,dong:dong(i)};
   if(k[1]){const v=ngan.map(x=>x.t).lastIndexOf(t);if(v<0&&!TRONG.has(t)&&t!=='p')return{chu:`Có thẻ đóng </${t}> nhưng không thấy thẻ mở <${t}> trước nó.`,dong:dong(i)};
    if(v>=0){const h=ngan.slice(v+1).filter(x=>!TUYY.has(x.t)).pop();if(h)return{chu:`Thẻ <${h.t}> mở ở dòng ${h.d} mà chưa đóng trước khi gặp </${t}>.`,dong:h.d};ngan.length=v}}
-  else if(!TRONG.has(t)&&s[j-1]!=='/'){ngan.push({t,d:dong(i)});if(t==='script'||t==='style'){const e=s.toLowerCase().indexOf('</'+t,j);if(e<0)return{chu:`Thẻ <${t}> chưa có </${t}> để đóng lại.`,dong:dong(i)};i=e;continue}}
+  else if(!TRONG.has(t)&&s[j-1]!=='/'){const v=ngan.map(x=>x.t).lastIndexOf(t);
+   if(v>=0){const kl=KHONG_LONG.has(t)&&!ngan.slice(v+1).some(x=>HOP_LON.has(x.t)),sau=s.slice(j+1);
+    if(new RegExp('^\\s*(<\\/(?!'+t+'\\b)|$'+(kl?'|<'+t+'\\b':'')+')','i').test(sau))return{chu:`Chỗ <${t}> này đang đóng thẻ mà thiếu dấu gạch chéo. Bạn thêm / thành </${t}> nhé.`,dong:dong(i)};
+    if(kl)return{chu:`Thẻ <${t}> này chưa có </${t}> để đóng lại.`,dong:ngan[v].d}}
+   ngan.push({t,d:dong(i)});if(t==='script'||t==='style'){const e=s.toLowerCase().indexOf('</'+t,j);if(e<0)return{chu:`Thẻ <${t}> chưa có </${t}> để đóng lại.`,dong:dong(i)};i=e;continue}}
   i=j+1}
  const h=ngan.filter(x=>!TUYY.has(x.t)).pop();return h?{chu:`Thẻ <${h.t}> mở ra mà chưa có </${h.t}> để đóng lại.`,dong:h.d}:null};
 VTC.nhacHtml=function(s){const k=[...s.matchAll(/<(p|li|option)\b[^>]*>/gi)].find((m,i,a)=>{const c=s.slice(m.index+m[0].length);const d=c.search(new RegExp('</'+m[1],'i')),e=c.search(new RegExp('<'+m[1]+'\\b','i'));return d<0||(e>=0&&e<d)});return k?{chu:`Thẻ <${k[1]}> này chưa có </${k[1]}> để đóng lại.`,dong:s.slice(0,k.index).split('\n').length}:null};

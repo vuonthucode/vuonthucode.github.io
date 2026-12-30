@@ -12,6 +12,7 @@ await t.js(`window.__kq=null;window.__loi=null;(async()=>{
  const viec=[];const dem={};
  for(const m of VTC.MUC)for(const[id,ten,loaiB]of m.bai){const b=VTC.B[id],L=x=>hong.push(id+': '+x);if(!b){L('chưa có bài');continue}if(b.ten!==ten)L('tên lệch mục lục');
   if(cau(b.nhin)>2)L('phần Nhìn dài '+cau(b.nhin)+' câu');if(!b.hinh&&!b.chay)L('thiếu hình');if(!b.lam)L('thiếu câu "làm được gì"');if(!b.nguon||!b.nguon.length)L('thiếu nguồn');if(!b.on||b.on.length<2)L('thiếu câu ôn');if(!b.ly)L('thiếu Hiểu kỹ hơn');
+  for(const k of VTC.THE_BAI[id]||[]){const x=VTC.THE[k];if(!x)L('sổ tay thiếu thẻ '+k);else for(const f of['de','tu'])if(cau(x[f])>2)L('thẻ '+k+' dài')}
   for(const[a,v]of b.ly||[])if(cau(v)>3)L('mục "'+a+'" dài '+cau(v)+' câu');if(b.doan&&cau(b.doan.giai)>2)L('giải thích Đoán dài');
   for(const q of b.on||[])if(!(q[2]<q[1].length))L('câu ôn sai số đáp án');if(b.doan&&!(b.doan.dung<b.doan.chon.length))L('Đoán sai số đáp án');
   for(const[,k]of JSON.stringify(b).matchAll(/\\[\\[([\\w-]+)\\|/g))if(!VTC.TU[k])L('từ khó chưa có: '+k);
@@ -26,6 +27,8 @@ await t.js(`window.__kq=null;window.__loi=null;(async()=>{
   // hình chạy từng dòng: chữ in ra phải giống máy thật
   if(b.chay&&['js','py','ts'].includes(b.loai))viec.push(async()=>{const r=await chayMot({kiem:[]},b.loai,b.chay.ma.join('\\n'),true);const th=r.r.log.join('\\n'),d=b.chay.buoc.map(x=>x[2]).filter(x=>x!=null).join('\\n');if(r.r.loi||th!==d)L('hình chạy: máy ra "'+th+'" nhưng hình ghi "'+d+'" '+JSON.stringify(r.r.loi||''))});
   bang.push([m.tuan,id])}
+ // thẻ đóng thiếu dấu / phải bị bắt đúng dòng, code đúng thì không được báo nhầm
+ for(const[m,d]of[['<ul>\\n<li>A<li>\\n<li>B</li>\\n</ul>',2],['<ul>\\n<li>A\\n<li>B</li>\\n</ul>',2],['<ul>\\n<li>A</li>\\n<li>B\\n</ul>',3],['<p>A<p>',1],['<select>\\n<option>A<option>\\n</select>',2],['<ul>\\n<li>A\\n<ul><li>B</li></ul>\\n</li>\\n</ul>',0]]){const r=VTC.soiHtml(m);if((r?r.dong:0)!==d)hong.push('soi thẻ đóng: '+m+' → '+JSON.stringify(r))}
  let i=0;await Promise.all(Array.from({length:8},async()=>{while(i<viec.length)await viec[i++]()}));
  const tuan={};for(const m of VTC.MUC){const s=m.bai.map(b=>VTC.B[b[0]]);tuan[m.nga||'Tuần '+m.tuan]=[s.length,s.reduce((n,b)=>n+(b.sua?1:0)+(b.viet?1:0),0),s.reduce((n,b)=>n+(dem[b.id]||0),0),new Set(s.flatMap(b=>b.nguon.map(x=>x[1]))).size]}
  return{hong,tuan,chay,nguon:[...new Set(ids.flatMap(i=>VTC.B[i]?VTC.B[i].nguon.map(x=>x[1]):[]))]}})().then(x=>{window.__kq=x||{}},e=>{window.__loi=String(e.stack||e)});0`);
