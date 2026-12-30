@@ -41,7 +41,7 @@ commit:{t:'commit',d:'cờ-mít',n:'Một lần chụp ảnh dự án, có kèm 
 push:{t:'push',d:'pút',n:'Đẩy các lần chụp trên máy lên kho trên mạng.',h:['mui','💻 máy','☁️ mạng']},
 github:{t:'GitHub',d:'ghít-hấp',n:'Trang web giữ kho Git, và cho đăng trang web nhỏ miễn phí.',h:['mui','kho Git','🌐 link']},
 prompt:{t:'prompt',d:'pờ-rom',n:'Lời nhờ bạn viết cho AI.',h:['mui','lời nhờ','kết quả']},
-claudecode:{t:'Claude Code',d:'cờ-lốt cốt',n:'Công cụ AI của Anthropic, đọc và sửa được file trong thư mục dự án của bạn.',h:['mui','lời nhờ','sửa file']},
+claudecode:{t:'Claude Code',d:'cờ-lốt cốt',n:'Công cụ AI đọc và sửa được file trong thư mục dự án của bạn.',h:['mui','lời nhờ','sửa file']},
 typescript:{t:'TypeScript',d:'thai-xờ-cờ-ríp',n:'JavaScript có thêm nhãn kiểu dữ liệu, giúp bắt lỗi sớm.',h:['hop','gia: number','25000']},
 react:{t:'React',d:'ri-ắc',n:'Bộ công cụ ghép trang web từ nhiều mảnh nhỏ dùng lại được.',h:['ds','Đầu','Menu','Chân']},
 component:{t:'component',d:'cờm-pô-nần',n:'Một mảnh của trang trong React, viết một lần dùng nhiều chỗ.',h:['ds','Mon','Mon','Mon']},

@@ -24,7 +24,7 @@ async function lay(o){const l=++luot;const id=hienTai(),n=mo5(id);let b;try{b=aw
 async function moHoc(){const o=$('#man-hoc');const k=await lay(o);if(!k)return;const{b,n}=k;(n.buoc===2&&b.doan?doan:nhin)(o,b,n)}
 function sangLam(b,n){n.buoc=Math.max(n.buoc>=5?3:n.buoc,b.sua?3:4);if(!b.sua)n.buoc=4;VTC.luu();VTC.di('lam')}
 function nhin(o,b,n){
- o.innerHTML=thanhBuoc(b,1)+`<div class="oled the">${nhan(b)}<div class="hinh-bai"></div><p class="cau">${VTC.chu(b.nhin)}</p></div><button class="chinh">${b.doan?'Đoán thử':b.duan?'Bắt tay làm':b.noi?'Trả lời thử':'Thử ngay'}</button>`;
+ o.innerHTML=thanhBuoc(b,1)+`<div class="oled the">${nhan(b)}<div class="hinh-bai"></div><p class="cau">${VTC.chu(b.nhin)}</p></div><button class="chinh">${b.doan?'Đoán thử':b.duan?'Bắt tay làm':b.noi?'Trả lời thử':'Thử ngay'}</button><div style="margin-top:14px">${ly(b)}</div>`;
  const g=$('.hinh-bai',o);if(b.chay)VTC.chayDong(g,b.chay);else g.innerHTML=b.hinh(VTC.h);
  $('.chinh',o).onclick=()=>{if(b.doan){n.buoc=Math.max(n.buoc,2);VTC.luu();doan(o,b,n);scrollTo(0,0)}else sangLam(b,n)}}
 function doan(o,b,n){const d=b.doan;

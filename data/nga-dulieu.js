@@ -12,7 +12,7 @@ ly:[['Bảng, dòng, cột','Giống bảng tính: mỗi dòng là một đơn, 
 sua:{...x,viec:'Đang lấy tên món. Sửa để lấy tên khách.',code:'SELECT mon FROM don;',goi:['Tên cột nằm ngay sau `SELECT`.','Đổi `mon` thành `khach`.'],dap:'SELECT khach FROM don;',kiem:[[T=>T.kq.cot.length===1&&T.kq.hang.length===5&&T.kq.hang[0][0]==='Lan','Kết quả cần đúng một cột là tên khách.']]},
 viet:{...x,viec:'Lấy ra tên khách và số tiền của mọi đơn.',code:'',goi:['Hai tên cột cách nhau bằng dấu phẩy.','Viết `SELECT khach, tien FROM don;`.'],dap:'SELECT khach, tien FROM don;',kiem:[[T=>T.kq.hang.length===5,'Cần lấy đủ 5 đơn.'],[T=>T.kq.cot.length===2,'Chỉ cần đúng 2 cột: `khach` và `tien`.'],[T=>T.kq.hang[0].includes('Lan')&&T.kq.hang[0].includes(75000),'Hai cột cần là tên khách và số tiền.']]},
 on:[['Tên bảng đứng sau chữ nào?',['`FROM`','`SELECT`','`AS`'],0,'FROM nghĩa là "từ".'],['`SELECT *` nghĩa là gì?',['Lấy mọi cột','Lấy một dòng','Nhân lên'],0,'Dấu sao là tất cả các cột.']],
-nguon:[['SQLite: SELECT',L+'select.html'],['W3Schools: SELECT',W+'sql_select.asp']]});
+nguon:[['SELECT',L+'select.html'],['SELECT (trang khác)',W+'sql_select.asp']]});
 
 VTC.bai({id:'s2',ten:'SQL: lọc dòng',loai:'sql',lam:'Lọc dữ liệu theo điều kiện bằng WHERE.',
 nhin:'Bạn chỉ muốn xem đơn ở Hà Nội, các nơi khác để sau. `WHERE` là cái rây, chỉ giữ dòng đúng điều kiện.',
@@ -22,7 +22,7 @@ ly:[['Chữ thì để trong nháy đơn','Số thì không cần nháy.',"WHERE
 sua:{...x,viec:'Sửa để lấy đơn ở Đà Nẵng.',code:"SELECT khach, tien FROM don\nWHERE thanh_pho = 'Hà Nội';",goi:['Tên thành phố nằm trong nháy ở dòng 2.',"Đổi `'Hà Nội'` thành `'Đà Nẵng'`."],dap:"SELECT khach, tien FROM don\nWHERE thanh_pho = 'Đà Nẵng';",kiem:[[T=>T.kq.hang.length===1&&T.kq.hang[0].includes('Mai'),'Đà Nẵng chỉ có một đơn, của Mai.']]},
 viet:{...x,viec:'Lấy tên khách và số tiền của các đơn từ 100000 trở lên.',code:'',goi:['Bắt đầu bằng `SELECT khach, tien FROM don`.','Thêm `WHERE tien >= 100000;`.'],dap:'SELECT khach, tien FROM don\nWHERE tien >= 100000;',kiem:[[T=>/\bwhere\b/i.test(T.ma),'Chưa thấy `WHERE` để lọc.'],[T=>T.kq.hang.length===2&&JSON.stringify(T.kq.hang).includes('Hoa')&&JSON.stringify(T.kq.hang).includes('Bình'),'Cần ra đúng hai đơn, của Hoa và Bình.'],[T=>JSON.stringify(T.kq.hang).includes('250000'),'Bạn lấy thêm cột `tien` nhé.']]},
 on:[['Lọc dòng theo điều kiện dùng chữ gì?',['`WHERE`','`FROM`','`SELECT`'],0,'WHERE nghĩa là "ở chỗ nào".'],['Chữ trong SQL đặt trong dấu gì?',['Nháy đơn','Ngoặc nhọn','Dấu huyền'],0,"Ví dụ: `'Hà Nội'`."]],
-nguon:[['SQLite: SELECT, phần WHERE',L+'select.html'],['W3Schools: WHERE',W+'sql_where.asp']]});
+nguon:[['SELECT, phần WHERE',L+'select.html'],['WHERE',W+'sql_where.asp']]});
 
 VTC.bai({id:'s3',ten:'SQL: xếp và lấy vài dòng',loai:'sql',lam:'Sắp xếp kết quả và lấy vài dòng đầu.',
 nhin:'Bảng xếp hạng luôn để người cao điểm nhất lên đầu, và chỉ lấy tốp 3. `ORDER BY` để xếp, `LIMIT` để cắt.',
@@ -32,7 +32,7 @@ ly:[['Tăng dần là mặc định','Không ghi gì thì xếp từ nhỏ tới
 sua:{...x,viec:'Đang xếp từ nhỏ tới lớn. Sửa để đơn lớn nhất lên đầu.',code:'SELECT khach, tien FROM don\nORDER BY tien;',goi:['Thêm một chữ vào sau `tien` ở dòng 2.','Viết `ORDER BY tien DESC;`.'],dap:'SELECT khach, tien FROM don\nORDER BY tien DESC;',kiem:[[T=>T.kq.hang.length===5&&T.kq.hang[0].includes(250000)&&T.kq.hang[4].includes(20000),'Đơn 250000 cần đứng đầu, đơn 20000 đứng cuối.']]},
 viet:{...x,viec:'Lấy tên khách và số tiền của 3 đơn lớn nhất.',code:'',goi:['Xếp bằng `ORDER BY tien DESC`.','Dòng cuối thêm `LIMIT 3;`.'],dap:'SELECT khach, tien FROM don\nORDER BY tien DESC\nLIMIT 3;',kiem:[[T=>T.kq.hang.length===3,'Cần đúng 3 dòng.'],[T=>[250000,180000,75000].every((v,i)=>T.kq.hang[i].includes(v)),'Ba dòng cần là 250000, 180000, rồi 75000.'],[T=>T.kq.hang[0].includes('Hoa'),'Bạn lấy thêm cột `khach` nhé.']]},
 on:[['Xếp từ lớn xuống nhỏ thêm chữ gì?',['`DESC`','`ASC`','`BIG`'],0,'DESC là viết tắt của descending, giảm dần.'],['Lấy 5 dòng đầu dùng gì?',['`LIMIT 5`','`TAKE 5`','`WHERE 5`'],0,'LIMIT nghĩa là giới hạn.']],
-nguon:[['SQLite: SELECT, phần ORDER BY và LIMIT',L+'select.html'],['W3Schools: ORDER BY',W+'sql_orderby.asp']]});
+nguon:[['SELECT, phần ORDER BY và LIMIT',L+'select.html'],['ORDER BY',W+'sql_orderby.asp']]});
 
 VTC.bai({id:'s4',ten:'SQL: đếm và cộng',loai:'sql',lam:'Đếm số dòng và cộng một cột.',
 nhin:'Cuối ngày sếp chỉ hỏi hai câu: "Mấy đơn?" và "Tổng bao nhiêu?". `COUNT` trả lời câu đầu, `SUM` trả lời câu sau.',
@@ -42,7 +42,7 @@ ly:[['Các phép gộp','`COUNT` đếm, `SUM` cộng, `AVG` tính trung bình, 
 sua:{...x,viec:'Câu này đang đếm số đơn. Sửa để ra tổng tiền.',code:'SELECT COUNT(tien) FROM don;',goi:['Phép gộp để cộng tên là `SUM`.','Viết `SELECT SUM(tien) FROM don;`.'],dap:'SELECT SUM(tien) FROM don;',kiem:[[T=>T.kq.hang.length===1&&T.kq.hang[0].includes(565000),'Tổng cần là 565000.']]},
 viet:{...x,viec:'Cho biết ở Hà Nội có mấy đơn và tổng tiền bao nhiêu, trong một câu.',code:'',goi:['Sau `SELECT` ghi hai phép gộp, cách nhau bằng dấu phẩy.',"Viết `SELECT COUNT(*), SUM(tien) FROM don WHERE thanh_pho = 'Hà Nội';`."],dap:"SELECT COUNT(*), SUM(tien) FROM don\nWHERE thanh_pho = 'Hà Nội';",kiem:[[T=>T.kq.hang.length===1,'Kết quả cần gộp thành một dòng.'],[T=>T.kq.hang[0].includes(3),'Hà Nội có 3 đơn.'],[T=>T.kq.hang[0].includes(345000),'Tổng tiền ở Hà Nội cần là 345000.']]},
 on:[['Đếm số dòng dùng gì?',['`COUNT(*)`','`SUM(*)`','`LIMIT`'],0,'count nghĩa là đếm.'],['`WHERE` và `SUM` trong một câu, cái nào làm trước?',['WHERE lọc trước','SUM cộng trước','Cùng lúc'],0,'Tổng chỉ tính những dòng đã qua lọc.']],
-nguon:[['SQLite: Các hàm gộp',L+'aggfunc.html'],['W3Schools: COUNT',W+'sql_count.asp'],['W3Schools: SUM',W+'sql_sum.asp']]});
+nguon:[['Các hàm gộp',L+'aggfunc.html'],['COUNT',W+'sql_count.asp'],['SUM',W+'sql_sum.asp']]});
 
 VTC.bai({id:'s5',ten:'SQL: gom theo nhóm',loai:'sql',lam:'Tính tổng theo từng nhóm bằng GROUP BY.',
 nhin:'Đếm tiền lẻ, bạn chia tờ 10 nghìn một chồng, tờ 20 nghìn một chồng, rồi đếm từng chồng. `GROUP BY` chia dòng thành từng chồng như vậy.',
@@ -52,7 +52,7 @@ ly:[['Quy tắc dễ nhớ','Cột đứng cạnh phép gộp thì cũng phải 
 sua:{...x,viec:'Đang gom theo khách. Sửa để gom theo thành phố, cả ở `SELECT` lẫn `GROUP BY`.',code:'SELECT khach, SUM(tien) FROM don\nGROUP BY khach;',goi:['Tên cột `khach` xuất hiện hai chỗ.','Đổi cả hai chữ `khach` thành `thanh_pho`.'],dap:'SELECT thanh_pho, SUM(tien) FROM don\nGROUP BY thanh_pho;',kiem:[[T=>T.kq.hang.length===3,'Cần ra 3 dòng, mỗi thành phố một dòng.'],[T=>T.kq.hang.some(r=>r.includes('Hà Nội')&&r.includes(345000)),'Dòng Hà Nội cần ghi 345000.']]},
 viet:{...x,viec:'Cho biết mỗi món bán được mấy đơn. Hiện tên món và số đơn.',code:'',goi:['Gom theo cột `mon`, đếm bằng `COUNT(*)`.','Viết `SELECT mon, COUNT(*) FROM don GROUP BY mon;`.'],dap:'SELECT mon, COUNT(*) FROM don\nGROUP BY mon;',kiem:[[T=>/group\s+by/i.test(T.ma),'Chưa thấy `GROUP BY`.'],[T=>T.kq.hang.length===3,'Có 3 món nên cần 3 dòng.'],[T=>T.kq.hang.some(r=>r.includes('Bánh kem')&&r.includes(2))&&T.kq.hang.some(r=>r.includes('Bánh mì')&&r.includes(1)),'Bánh kem có 2 đơn, Bánh mì có 1 đơn.']]},
 on:[['`GROUP BY khach` làm gì?',['Gom các dòng cùng khách lại','Xếp theo tên khách','Xoá khách trùng'],0,'Mỗi nhóm ra một dòng kết quả.'],['Lọc các nhóm sau khi gom dùng gì?',['`HAVING`','`WHERE`','`LIMIT`'],0,'WHERE lọc từng dòng, trước khi gom.']],
-nguon:[['SQLite: SELECT, phần GROUP BY',L+'select.html'],['W3Schools: GROUP BY',W+'sql_groupby.asp']]});
+nguon:[['SELECT, phần GROUP BY',L+'select.html'],['GROUP BY',W+'sql_groupby.asp']]});
 
 VTC.bai({id:'s6',ten:'SQL: ghép hai bảng',loai:'sql',lam:'Ghép dữ liệu từ hai bảng bằng JOIN.',
 nhin:'Sổ đơn chỉ ghi mã khách, còn tên khách nằm ở danh bạ. `JOIN` đặt hai cuốn cạnh nhau và nối những dòng có cùng mã.',
@@ -62,5 +62,5 @@ ly:[['Vì sao tách hai bảng','Khách đổi email thì sửa một chỗ tron
 sua:{...x2,viec:'Đang lấy email. Sửa để lấy tên khách và số tiền.',code:'SELECT khach.email, don.tien\nFROM don\nJOIN khach ON don.ma_khach = khach.ma;',goi:['Cột đang lấy nằm ở dòng 1.','Đổi `khach.email` thành `khach.ten`.'],dap:'SELECT khach.ten, don.tien\nFROM don\nJOIN khach ON don.ma_khach = khach.ma;',kiem:[[T=>T.kq.hang.length===4&&T.kq.cot.length===2,'Cần 4 dòng và 2 cột.'],[T=>T.kq.hang.some(r=>r.includes('Lan')&&r.includes(75000)),'Cột đầu cần là tên khách.']]},
 viet:{...x2,viec:'Cho biết mỗi khách đã mua tổng bao nhiêu tiền. Hiện tên khách và tổng.',code:'',goi:['Ghép hai bảng như bài Sửa, rồi thêm `GROUP BY khach.ten`.','Dòng đầu là `SELECT khach.ten, SUM(don.tien)`, dòng cuối là `GROUP BY khach.ten;`.'],dap:'SELECT khach.ten, SUM(don.tien)\nFROM don\nJOIN khach ON don.ma_khach = khach.ma\nGROUP BY khach.ten;',kiem:[[T=>/\bjoin\b|where[\s\S]*ma_khach/i.test(T.ma),'Tên khách ở bảng khác, nên cần `JOIN`.'],[T=>T.kq.hang.length===3,'Có 3 khách nên cần 3 dòng.'],[T=>T.kq.hang.some(r=>r.includes('Lan')&&r.includes(95000)),'Lan đã mua tổng 95000.']]},
 on:[['JOIN cần gì để biết dòng nào đi với dòng nào?',['Điều kiện sau `ON`','Số sau `LIMIT`','Tên người dùng'],0,'Thường là hai cột mã bằng nhau.'],['Vì sao không ghi email vào từng đơn?',['Để đổi thì chỉ sửa một chỗ','Vì email quá dài','Vì SQL không cho'],0,'Mỗi thông tin nên nằm ở một chỗ duy nhất.']],
-nguon:[['SQLite: SELECT, phần JOIN',L+'select.html'],['W3Schools: JOIN',W+'sql_join.asp']]});
+nguon:[['SELECT, phần JOIN',L+'select.html'],['JOIN',W+'sql_join.asp']]});
 })();

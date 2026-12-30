@@ -8,7 +8,7 @@ ly:[['console là gì','Đó là cuốn sổ nháp của trình duyệt, khách 
 sua:{viec:'Đổi câu máy nói thành "Hết bánh rồi".',code:'console.log("Còn bánh");',goi:['Câu nói nằm giữa hai dấu nháy.','Thay `Còn bánh` bằng `Hết bánh rồi`, giữ dấu nháy.'],dap:'console.log("Hết bánh rồi");',kiem:[[T=>T.log.some(l=>/hết bánh rồi/i.test(l)),'Máy chưa nói câu "Hết bánh rồi".']]},
 viet:{viec:'Bảo máy nói hai câu, mỗi câu một dòng.',code:'',goi:['Khuôn là `console.log("câu nói");`.','Viết dòng đó hai lần, mỗi lần một câu khác nhau.'],dap:'console.log("Chào bạn");\nconsole.log("Mình bắt đầu nhé");',kiem:[[T=>T.log.length>=1,'Máy chưa nói câu nào.'],[T=>T.log.filter(l=>l.trim()).length>=2,'Mới có một câu, bạn thêm câu nữa nhé.']]},
 on:[['Máy chạy code theo thứ tự nào?',['Từ trên xuống','Từ dưới lên','Ngẫu nhiên'],0,'Xong dòng trên mới tới dòng dưới.'],['Muốn máy nói ra chữ thì chữ phải nằm trong gì?',['Dấu nháy','Dấu ngoặc nhọn','Dấu thăng'],0,'Dấu nháy cho máy biết đây là chữ.']],
-nguon:[['MDN: console.log',M+'Web/API/console/log_static'],['W3Schools: In kết quả',W+'js_output.asp']]});
+nguon:[['console.log',M+'Web/API/console/log_static'],['In kết quả',W+'js_output.asp']]});
 
 VTC.bai({id:'t5b2',ten:'Biến là chiếc hộp',loai:'js',lam:'Tạo một biến, cất giá trị vào và lấy ra dùng.',
 nhin:'Bạn dán nhãn "gia" lên hộp rồi bỏ số 25000 vào trong. [[bien|Biến]] là chiếc hộp đó, `let` là lệnh lấy hộp mới.',
@@ -18,7 +18,7 @@ ly:[['Dấu = nghĩa là bỏ vào','Bên phải là món đồ, bên trái là 
 sua:{viec:'Giá bánh tăng lên 30000. Đổi số trong hộp.',code:'let gia = 25000;\nconsole.log(gia);',goi:['Số nằm sau dấu `=` ở dòng 1.','Viết `let gia = 30000;`, không có dấu chấm trong số.'],dap:'let gia = 30000;\nconsole.log(gia);',kiem:[[T=>T.log.some(l=>l.trim()==='30000'),'Máy chưa in ra 30000.']]},
 viet:{viec:'Tạo hộp tên `mon`, cất tên một món ăn, rồi in ra.',code:'',goi:['Dòng 1 là `let mon = "tên món";`.','Dòng 2 là `console.log(mon);`, không có nháy quanh `mon`.'],dap:'let mon = "Bánh mì";\nconsole.log(mon);',kiem:[[()=>typeof mon!=='undefined','Chưa có hộp nào tên `mon`.'],[()=>typeof mon==='string'&&mon.trim().length>0,'Trong hộp `mon` cần có chữ, đặt trong dấu nháy.'],[T=>T.log.includes(mon),'Bạn in món trong hộp ra bằng `console.log(mon)`, không có nháy.']]},
 on:[['Lệnh nào tạo hộp mới, thay đồ được?',['`let`','`const`','`log`'],0,'`const` cũng tạo hộp nhưng khoá lại.'],['`let a = 5; a = 8;` thì trong hộp có gì?',['8','5','13'],0,'Món mới thay cho món cũ.']],
-nguon:[['MDN: let',J+'Reference/Statements/let'],['MDN: const',J+'Reference/Statements/const'],['W3Schools: Biến',W+'js_variables.asp']]});
+nguon:[['let',J+'Reference/Statements/let'],['const',J+'Reference/Statements/const'],['Biến',W+'js_variables.asp']]});
 
 VTC.bai({id:'t5b3',ten:'Chữ và số',loai:'js',lam:'Phân biệt chữ và số, đổi chữ thành số khi cần.',
 nhin:'Tờ 5.000 đồng thì tiêu được, còn chữ "5.000" viết trên giấy thì không. Máy cũng phân biệt số thật và chữ trông giống số.',
@@ -28,7 +28,7 @@ ly:[['Hai kiểu hay gặp','Chữ gọi là [[string|string]], luôn có dấu 
 sua:{viec:'Máy đang dán chữ nên ra 251. Sửa để ra 26.',code:'let banh = "25";\nconsole.log(banh + 1);',goi:['Số 25 đang có dấu nháy nên thành chữ.','Bỏ hai dấu nháy quanh 25.'],dap:'let banh = 25;\nconsole.log(banh + 1);',kiem:[[T=>T.log.some(l=>l.trim()==='26'),'Kết quả chưa phải 26.']]},
 viet:{viec:'Cho sẵn `nhap` là chữ "12". Đổi nó thành số, cộng thêm 3 rồi in ra.',code:'let nhap = "12";\n',goi:['Dùng `Number(nhap)` để đổi chữ thành số.','Viết `console.log(Number(nhap) + 3);`.'],dap:'let nhap = "12";\nlet so = Number(nhap);\nconsole.log(so + 3);',kiem:[[()=>typeof nhap!=='undefined','Bạn giữ lại hộp `nhap` nhé.'],[T=>!T.log.includes('123'),'Ra 123 là do máy đang dán chữ. Bạn đổi sang số trước nhé.'],[T=>T.log.some(l=>l.trim()==='15'),'Kết quả cần là 15.']]},
 on:[['`"3" + 4` ra gì?',['34','7','Lỗi'],0,'Một bên là chữ nên máy dán liền.'],['Lệnh nào đổi chữ thành số?',['`Number()`','`console.log()`','`let`'],0,'`Number("12")` cho ra số 12.']],
-nguon:[['MDN: String',J+'Reference/Global_Objects/String'],['MDN: Number',J+'Reference/Global_Objects/Number'],['W3Schools: Số',W+'js_numbers.asp']]});
+nguon:[['String',J+'Reference/Global_Objects/String'],['Number',J+'Reference/Global_Objects/Number'],['Số',W+'js_numbers.asp']]});
 
 VTC.bai({id:'t5b4',ten:'Phép tính',loai:'js',lam:'Tính tiền bằng các phép cộng, trừ, nhân, chia.',
 nhin:'Khách mua 3 ổ bánh, mỗi ổ 25.000 đồng, bạn bấm máy tính ra tổng. JavaScript cũng tính được, nhân là `*`, chia là `/`.',
@@ -38,7 +38,7 @@ ly:[['Bốn phép quen thuộc','Cộng `+`, trừ `-`, nhân `*`, chia `/`. Bà
 sua:{viec:'Khách mua 5 ổ chứ không phải 3. Sửa để máy tính lại.',code:'let gia = 25000;\nlet sl = 3;\nconsole.log(gia * sl);',goi:['Số lượng nằm trong hộp `sl`.','Đổi dòng 2 thành `let sl = 5;`.'],dap:'let gia = 25000;\nlet sl = 5;\nconsole.log(gia * sl);',kiem:[[T=>T.log.some(l=>l.trim()==='125000'),'Kết quả cần là 125000.']]},
 viet:{viec:'Học phí 600000, giảm 100000. In ra số tiền phải đóng.',code:'let hocPhi = 600000;\nlet giam = 100000;\n',goi:['Dùng dấu trừ với tên hai hộp.','Viết `console.log(hocPhi - giam);`.'],dap:'let hocPhi = 600000;\nlet giam = 100000;\nconsole.log(hocPhi - giam);',kiem:[[T=>T.log.length>0,'Máy chưa in ra gì.'],[T=>T.log.some(l=>l.trim()==='500000'),'Kết quả cần là 500000.'],[T=>/hocPhi\s*-\s*giam/.test(T.ma)||/-/.test(T.ma),'Bạn để máy tự trừ, đừng gõ sẵn kết quả nhé.']]},
 on:[['Dấu nào là phép nhân?',['`*`','`x`','`%`'],0,'Dấu sao là nhân, `%` là lấy phần dư.'],['`(10 + 2) * 3` ra gì?',['36','16','15'],0,'Trong ngoặc được tính trước.']],
-nguon:[['MDN: Biểu thức và phép toán',J+'Guide/Expressions_and_operators'],['W3Schools: Phép tính',W+'js_arithmetic.asp']]});
+nguon:[['Biểu thức và phép toán',J+'Guide/Expressions_and_operators'],['Phép tính',W+'js_arithmetic.asp']]});
 
 VTC.bai({id:'t5b5',ten:'Ghép chữ với hộp',loai:'js',lam:'Ghép giá trị của biến vào một câu.',
 nhin:'Tin nhắn mẫu có chỗ trống: "Chào ___, tổng là ___ đồng". Dấu `${ }` là chỗ trống để máy điền món trong hộp vào.',
@@ -48,7 +48,7 @@ ly:[['Dấu huyền ở đâu','Phím đó nằm bên trái số 1 trên bàn ph
 sua:{viec:'Câu đang dùng sai loại nháy nên máy không điền tên. Sửa để máy in "Chào Mai".',code:'let ten = "Mai";\nconsole.log("Chào ${ten}");',goi:['Chỗ trống `${ }` chỉ hoạt động trong dấu huyền.','Đổi hai dấu nháy kép ở dòng 2 thành dấu huyền, phím nằm bên trái số 1.'],dap:'let ten = "Mai";\nconsole.log(`Chào ${ten}`);',kiem:[[T=>T.log.some(l=>/chào mai/i.test(l)),'Máy chưa nói được "Chào Mai".']]},
 viet:{viec:'Có sẵn hai hộp. In ra một câu có cả tên món và giá.',code:'let mon = "Trà đào";\nlet gia = 30000;\n',goi:['Mở và đóng câu bằng dấu huyền.','Bên trong đặt `${mon}` và `${gia}` vào chỗ cần điền.'],dap:'let mon = "Trà đào";\nlet gia = 30000;\nconsole.log(`${mon} giá ${gia} đồng`);',kiem:[[T=>T.log.length>0,'Máy chưa in ra câu nào.'],[T=>T.log.some(l=>l.includes(String(mon))&&l.replace(/[.,]/g,'').includes(String(gia))),'Câu in ra cần có cả tên món và giá.'],[T=>(T.ma.match(/\bmon\b/g)||[]).length>=2&&(T.ma.match(/\bgia\b/g)||[]).length>=2,'Bạn lấy từ hộp `mon` và `gia`, đừng gõ lại bằng tay.']]},
 on:[['Chỗ trống để điền biến viết thế nào?',['`${ten}`','`(ten)`','`"ten"`'],0,'Và cả câu phải nằm trong dấu huyền.'],['Câu có `${ }` phải nằm trong dấu gì?',['Dấu huyền','Nháy đơn','Nháy kép'],0,'Nháy thường thì máy in nguyên chữ `${ }`.']],
-nguon:[['MDN: Chuỗi mẫu',J+'Reference/Template_literals'],['W3Schools: Chuỗi mẫu',W+'js_string_templates.asp']]});
+nguon:[['Chuỗi mẫu',J+'Reference/Template_literals'],['Chuỗi mẫu (trang khác)',W+'js_string_templates.asp']]});
 
 VTC.bai({id:'t5tt',ten:'Máy tính tiền bán hàng',loai:'js',hiem:5,lam:'Tự viết máy tính tiền: cộng hai món, trừ giảm giá, in hoá đơn.',
 nhin:'Cuối tuần tiệm đông, bạn cần máy tính tiền của riêng mình. Khách mua 3 bánh mì, 2 cà phê và được giảm 10.000 đồng.',
@@ -56,5 +56,5 @@ chay:{ma:['let banh = 25000 * 3;','let caPhe = 20000 * 2;','let tong = banh + ca
 ly:[['Chia bài toán ra','Viết ra giấy từng bước trước: tiền món một, tiền món hai, cộng lại, trừ giảm giá. Mỗi bước thành một dòng code.'],['In ra để dò','Chưa chắc chỗ nào thì chèn `console.log` vào đó xem trong hộp đang có gì.']],
 viet:{viec:'Tính tiền: 3 bánh mì giá 25000, 2 cà phê giá 20000, giảm 10000. In tổng trước giảm và số tiền phải trả.',code:'let giaBanh = 25000;\nlet giaCaPhe = 20000;\nlet giam = 10000;\n\n// Tính tổng trước khi giảm\n\n// In tổng\n\n// In số tiền phải trả\n',goi:['Tổng là `giaBanh * 3 + giaCaPhe * 2`, cất vào hộp `tong`.','Số phải trả là `tong - giam`. In bằng `console.log`, có thêm chữ cho dễ đọc.'],dap:'let giaBanh = 25000;\nlet giaCaPhe = 20000;\nlet giam = 10000;\n\nlet tong = giaBanh * 3 + giaCaPhe * 2;\nconsole.log(`Tổng: ${tong} đồng`);\nconsole.log(`Phải trả: ${tong - giam} đồng`);',het:1,khen:'Một bạn thú hiếm đã nghe tiếng máy tính tiền của bạn.',kiem:[[T=>T.log.some(l=>T.so(l).includes(115000)),'In ra tổng trước giảm là 115000.'],[T=>T.log.some(l=>T.so(l).includes(105000)),'In ra số tiền phải trả là 105000.'],[T=>/\*/.test(T.ma),'Để máy tự nhân, không gõ sẵn kết quả.'],[T=>T.log.some(l=>/[a-zà-ỹ]{2,}/i.test(l)),'Kết quả có kèm chữ cho người đọc hiểu.']]},
 on:[['Gặp bài toán dài, nên bắt đầu từ đâu?',['Chia thành từng bước nhỏ','Viết hết một dòng','Đoán kết quả'],0,'Mỗi bước nhỏ thành một dòng code.'],['Muốn biết trong hộp đang có gì thì làm sao?',['Dùng `console.log`','Dùng `let`','Tắt máy mở lại'],0,'In ra là cách dò đơn giản nhất.']],
-nguon:[['MDN: Biểu thức và phép toán',J+'Guide/Expressions_and_operators'],['W3Schools: Phép toán',W+'js_operators.asp']]});
+nguon:[['Biểu thức và phép toán',J+'Guide/Expressions_and_operators'],['Phép toán',W+'js_operators.asp']]});
 })();
