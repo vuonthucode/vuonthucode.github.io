@@ -9,7 +9,12 @@ body:{de:'Chứa mọi thứ người xem nhìn thấy.',tu:'Thứ gì đặt tr
 h1:{de:'Đặt tên cho cả trang, như tên tờ thông báo.',tu:'Chữ tự to nhất và in đậm, đứng riêng một dòng.',ma:'<h1>Tiệm bánh Mây</h1>\n<p>Chữ thường để so sánh</p>'},
 h2:{de:'Đặt tên cho từng mục lớn trong trang.',tu:'Chữ tự in đậm, nhỏ hơn `<h1>` một bậc.',ma:'<h1>Tiệm bánh Mây</h1>\n<h2>Bánh mặn</h2>'},
 h3:{de:'Đặt tên cho mục con nằm trong một mục `<h2>`.',tu:'Chữ tự in đậm, nhỏ hơn `<h2>` một bậc.',ma:'<h2>Bánh mặn</h2>\n<h3>Bánh mì chảo</h3>'},
-img:{de:'Đưa một tấm ảnh vào trang.',tu:'Máy tự lấy ảnh theo địa chỉ trong `src` rồi hiện ra. Không lấy được thì hiện chữ trong `alt`.',ma:'<img src="meo.svg" alt="Con mèo cam" width="110">'},
+img:{de:'Đưa một tấm ảnh vào trang.',tu:'Máy tự lấy ảnh theo địa chỉ trong `src` rồi hiện ra. Không lấy được thì hiện chữ trong `alt`.',ma:'<img src="meo.svg" alt="Con mèo cam" width="110">',them:[
+ ['Thư mục là gì?','[[thumuc|Thư mục]], tiếng Anh là folder, là ngăn chứa đồ trong máy tính. Nó giống chiếc cặp đựng giấy tờ.'],
+ ['Thư mục ở đâu ra?','Nó không tự có, bạn là người tạo ra khi bắt đầu làm một trang web. Trên máy Windows, bấm chuột phải ngoài màn hình, chọn New (Mới), rồi Folder (Thư mục), và đặt tên.'],
+ ['Bỏ gì vào đó?','Trang web cũng là một [[file|file]], thường tên là `index.html`. Bạn cất file này và chép ảnh vào cùng một thư mục.','tiem-banh       (thư mục)\n  index.html    (trang web)\n  meo.svg       (ảnh)'],
+ ['Máy tìm ảnh ở thư mục nào?','Chính là thư mục đang chứa trang web của bạn. Vì ảnh nằm ngay cạnh trang nên `src` chỉ cần ghi tên ảnh.'],
+ ['Còn trong app này?','Bạn chưa phải tạo thư mục nào. App đã để sẵn vài tấm ảnh như `meo.svg`, coi như nằm cạnh trang bạn đang viết.']]},
 a:{de:'Tạo chữ bấm được để sang trang khác.',tu:'Chữ tự có màu xanh và gạch chân. Bấm vào thì tới địa chỉ trong `href`.',ma:'<a href="thuc-don.html">Xem thực đơn</a>'},
 ul:{de:'Liệt kê những món không cần thứ tự, như giấy đi chợ.',tu:'Trước mỗi món tự hiện một dấu chấm tròn. Bạn không phải gõ dấu chấm.',ma:'<ul>\n  <li>Trứng</li>\n  <li>Sữa</li>\n  <li>Rau cải</li>\n</ul>'},
 ol:{de:'Liệt kê những việc phải theo thứ tự, như các bước nấu ăn.',tu:'Trước mỗi dòng tự hiện số 1, 2, 3. Bạn không phải gõ số, thêm hay bớt dòng thì máy tự đánh số lại.',ma:'<ol>\n  <li>Đun nước</li>\n  <li>Thả mì</li>\n  <li>Cho gia vị</li>\n</ol>'},
@@ -33,13 +38,14 @@ main:{de:'Đánh dấu nội dung chính, thứ người xem vào trang để t�
 section:{de:'Gom một chủ đề thành một khu, thường có tiêu đề riêng.',tu:'Không tự kẻ khung hay tô màu. Muốn đẹp thì dùng CSS, ngôn ngữ lo phần nhìn.',ma:'<section>\n  <h2>Thực đơn</h2>\n  <p>Bánh mì, cà phê</p>\n</section>'},
 footer:{de:'Đánh dấu khu cuối trang, thường ghi giờ mở cửa và liên hệ.',tu:'Nằm đúng chỗ bạn viết, không tự chạy xuống đáy. Vì vậy bạn viết nó sau cùng.',ma:'<main>Bánh mì 25.000 đồng</main>\n<footer>Mở cửa 8h</footer>'},
 div:{de:'Là cái hộp trống để gom vài thứ lại, dùng khi không có thẻ nào hợp hơn.',tu:'Tự đứng riêng một hàng. Ngoài ra không có gì thay đổi.',ma:'<div>Hộp một</div>\n<div>Hộp hai</div>'},
-link:{de:'Nối file CSS vào trang, viết trong phần `<head>`.',tu:'Trang tự nhận màu và cỡ chữ ghi trong file đó. Bản thân thẻ không hiện ra.',ma:'<link rel="stylesheet" href="style.css">',an:1},
+link:{de:'Nối file CSS vào trang, viết trong phần `<head>`.',tu:'Trang tự nhận màu và cỡ chữ ghi trong file đó. Bản thân thẻ không hiện ra.',ma:'<link rel="stylesheet" href="style.css">',an:1,them:[['File style.css ở đâu ra?','Bạn tự tạo file này và cất trong cùng [[thumuc|thư mục]] với trang web. Máy tìm nó ở ngay cạnh trang, giống như tìm ảnh.']]},
 span:{de:'Bọc vài chữ trong câu để trang trí riêng bằng CSS.',tu:'Chưa có CSS thì không đổi gì. Chữ vẫn nằm cùng dòng.',ma:'<p>Giá chỉ <span style="color: crimson">25.000 đồng</span></p>'},
 b:{de:'Làm vài chữ nổi lên cho dễ nhìn, không mang ý quan trọng.',tu:'Chữ bên trong tự in đậm. Ý quan trọng thật thì dùng `<strong>`.',ma:'<p><b>Lớp vẽ</b> tối thứ Ba</p>'},
 'meta name="viewport"':{de:'Dặn điện thoại hiện trang vừa bề ngang màn hình. Viết trong phần `<head>`.',tu:'Chữ có cỡ dễ đọc, không bị thu nhỏ như trang máy tính. Bản thân thẻ không hiện ra.',ma:'<meta name="viewport"\n  content="width=device-width, initial-scale=1">',an:1},
+script:{de:'Nối file JavaScript vào trang.',tu:'Máy đọc tới đây thì chạy code trong file đó. Bản thân thẻ không hiện ra.',ma:'<script src="app.js"></script>',an:1},
 br:{de:'Xuống dòng trong cùng một đoạn, như khi ghi địa chỉ hay lời thơ.',tu:'Chữ phía sau tự xuống dòng mới, không có khoảng trống thêm.',ma:'<p>Tiệm Mây<br>Mở cửa 8h</p>'}
 };
 // Bài nào giới thiệu thẻ nào
 VTC.THE_BAI={t1b1:['p','strong','head','title','body'],t1b2:['h1','h2','h3','p'],t1b3:['img'],t1b4:['a'],t1b5:['ul','ol','li'],t1tt:['h1','h2','p','img','a','ul','ol','li'],
 t2b1:['form','label','input'],t2b2:['input type="number"','input type="date"','input type="email"','input type="tel"','input type="password"'],t2b3:['select','option','input type="radio"','input type="checkbox"'],t2b4:['form','button'],t2b5:['header','nav','main','section','footer','div'],t2tt:['header','main','form','label','input','select','option','button'],
-t3b1:['link'],t3b4:['span'],t4b3:['b'],t4b5:['meta name="viewport"'],t10tt:['br']};
+t3b1:['link'],t3b4:['span'],t4b3:['b'],t4b5:['meta name="viewport"'],t5b1:['script'],t10tt:['br']};

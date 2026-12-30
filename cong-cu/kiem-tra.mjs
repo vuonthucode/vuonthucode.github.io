@@ -12,7 +12,8 @@ await t.js(`window.__kq=null;window.__loi=null;(async()=>{
  const viec=[];const dem={};
  for(const m of VTC.MUC)for(const[id,ten,loaiB]of m.bai){const b=VTC.B[id],L=x=>hong.push(id+': '+x);if(!b){L('chưa có bài');continue}if(b.ten!==ten)L('tên lệch mục lục');
   if(cau(b.nhin)>2)L('phần Nhìn dài '+cau(b.nhin)+' câu');if(!b.hinh&&!b.chay)L('thiếu hình');if(!b.lam)L('thiếu câu "làm được gì"');if(!b.nguon||!b.nguon.length)L('thiếu nguồn');if(!b.on||b.on.length<2)L('thiếu câu ôn');if(!b.ly)L('thiếu Hiểu kỹ hơn');
-  for(const k of VTC.THE_BAI[id]||[]){const x=VTC.THE[k];if(!x)L('sổ tay thiếu thẻ '+k);else for(const f of['de','tu'])if(cau(x[f])>2)L('thẻ '+k+' dài')}
+  for(const k of VTC.THE_BAI[id]||[]){const x=VTC.THE[k];if(!x)L('sổ tay thiếu thẻ '+k);else for(const f of['de','tu'])if(cau(x[f])>2)L('thẻ '+k+' dài');for(const[a,v]of x&&x.them||[])if(cau(v)>2)L('mục "'+a+'" dài')}
+  for(const[a,v]of VTC.O_DAU[id]||[])if(cau(v)>3)L('mục "'+a+'" dài '+cau(v)+' câu');
   for(const[a,v]of b.ly||[])if(cau(v)>3)L('mục "'+a+'" dài '+cau(v)+' câu');if(b.doan&&cau(b.doan.giai)>2)L('giải thích Đoán dài');
   for(const q of b.on||[])if(!(q[2]<q[1].length))L('câu ôn sai số đáp án');if(b.doan&&!(b.doan.dung<b.doan.chon.length))L('Đoán sai số đáp án');
   for(const[,k]of JSON.stringify(b).matchAll(/\\[\\[([\\w-]+)\\|/g))if(!VTC.TU[k])L('từ khó chưa có: '+k);

@@ -3,6 +3,8 @@ VTC.TU={
 html:{t:'HTML',d:'hát tê em eo',n:'Ngôn ngữ dựng khung cho trang web, nói rõ đâu là tiêu đề, đâu là hình.',h:['the','h1','tiêu đề']},
 the:{t:'thẻ (tag)',d:'thẻ, tag',n:'Tên đặt trong dấu `< >` để báo cho máy chỗ này là gì.',h:['the','p','đoạn chữ']},
 phantu:{t:'phần tử (element)',d:'e-lờ-mần',n:'Cả cụm gồm thẻ mở, nội dung và thẻ đóng.',h:['the','p','cả cụm này']},
+file:{t:'file',d:'phai',n:'Một món được cất trong máy và có tên riêng, như một tấm ảnh hay một trang web.',h:['ds','index.html','banh-mi.svg']},
+thumuc:{t:'thư mục (folder)',d:'phôn-đơ',n:'Ngăn chứa file trong máy tính, do bạn tự tạo và tự đặt tên.',h:['ds','index.html','banh-mi.svg']},
 src:{t:'src',d:'sọt',n:'Địa chỉ để máy biết lấy ảnh ở đâu.',h:['mui','meo.svg','ảnh mèo']},
 alt:{t:'alt',d:'on',n:'Lời tả tấm ảnh, dùng khi ảnh không hiện hoặc khi máy đọc cho người khiếm thị.',h:['mui','ảnh lỗi','Con mèo cam']},
 href:{t:'href',d:'hát rép',n:'Địa chỉ mà đường dẫn sẽ đưa người bấm tới.',h:['mui','bấm chữ','trang khác']},
