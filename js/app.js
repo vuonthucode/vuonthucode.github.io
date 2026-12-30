@@ -31,5 +31,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
  const nap=()=>{if(!da){da=true;VTC.luu();location.reload()}};
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!coCu||da)return;if(document.hidden||VTC.man==='vuon'||VTC.man==='bando')nap();else{cho=true;VTC.bao('Có bản mới. App sẽ đổi khi bạn học xong bài này.')}});
  VTC.thuNapMoi=()=>{if(cho)nap()};document.addEventListener('visibilitychange',()=>{if(cho&&document.hidden)nap()});
- navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{setInterval(()=>r.update().catch(()=>{}),36e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})}
+ // Mạng yếu làm hụt một file thì cả lần cất hỏng: tự thử lại vài lần, không bắt người học mở lại app
+ const dangKy=n=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='redundant'&&!r.active&&n<4)setTimeout(()=>dangKy(n+1).catch(()=>{}),4000*(n+1))});return r});
+ dangKy(0).then(r=>{setInterval(()=>r.update().catch(()=>{}),36e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})}
 })();
