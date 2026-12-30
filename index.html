@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vườn Thú Code</title>
+<meta name="description" content="Học lập trình web từ con số 0, mỗi bài 5 phút, nuôi thú bằng code.">
+<meta name="theme-color" content="#060b0f">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="nhay" href="#may">Tới nội dung</a>
+<header class="dau kinh">
+  <div class="ten-app"><span class="ma neon">&gt;&lt;((o&gt;</span><b>Vườn Thú Code</b></div>
+  <nav id="tab" aria-label="Các màn hình">
+    <button data-man="vuon">Vườn thú</button>
+    <button data-man="hoc">Bài học</button>
+    <button data-man="lam">Thực hành</button>
+    <button data-man="nhan">Nhận thú</button>
+    <button data-man="bando">Bản đồ</button>
+  </nav>
+  <div class="phai">
+    <button id="nut-tieng" class="nut-nho" aria-pressed="false"></button>
+    <button id="nut-khung" class="nut-nho">🖥️ Máy tính</button>
+  </div>
+</header>
+<main id="may" class="may" tabindex="-1">
+  <div class="kinh khung-may">
+    <div class="dong-dau"><span class="cham"></span><span id="nhan-nha" class="ma"></span><span id="nhan-phai" class="ma mo"></span></div>
+    <section id="man-vuon" class="man"></section>
+    <section id="man-hoc" class="man"></section>
+    <section id="man-lam" class="man"></section>
+    <section id="man-nhan" class="man"></section>
+    <section id="man-bando" class="man"></section>
+  </div>
+</main>
+<div id="bao" role="status" aria-live="polite"></div>
+<dialog id="hop"><div id="hop-ruot"></div></dialog>
+<noscript>App cần JavaScript để chạy.</noscript>
+<script src="js/luu.js"></script>
+<script src="data/muc-luc.js"></script>
+<script src="data/tin-moi.js"></script>
+<script src="js/tieng.js"></script>
+<script src="js/thu.js"></script>
+<script src="js/vuon.js"></script>
+<script src="js/hinh.js"></script>
+<script src="js/chay.js"></script>
+<script src="js/soan.js"></script>
+<script src="js/hoc.js"></script>
+<script src="js/bando.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

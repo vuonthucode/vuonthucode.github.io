@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Vườn Thú Code",
+  "short_name": "Vườn Thú",
+  "description": "Học lập trình web từ con số 0, mỗi bài 5 phút, nuôi thú bằng code.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060b0f",
+  "theme_color": "#060b0f",
+  "icons": [
+    {"src": "icon/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

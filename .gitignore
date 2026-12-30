@@ -1,0 +1,12 @@
+# Không đưa lên mạng: bản thiết kế, ảnh mẫu, ghi chú riêng
+thiet-ke*
+CLAUDE.md
+*.png
+*.jpg
+*.jpeg
+*.webp
+!icon/*.png
+cong-cu/*/
+.env*
+.claude/
+*.log

@@ -1,0 +1,10 @@
+// Giữ app trên máy để học khi mất mạng. Đổi file nào của app thì tăng BAN, máy người học sẽ tự lấy bản mới.
+const BAN='1',KHO='vuon-thu-'+BAN;
+const TEP=['./','index.html','manifest.webmanifest','css/app.css','js/luu.js','js/tieng.js','js/thu.js','js/vuon.js','js/hinh.js','js/chay.js','js/soan.js','js/hoc.js','js/bando.js','js/app.js','js/may/git.js','js/may/sql.js','js/may/py.js','js/may/ts.js','data/muc-luc.js','data/tu-dien.js','data/tin-moi.js','data/nga-web.js','data/nga-tudong.js','data/nga-dulieu.js',...Array.from({length:12},(_,i)=>`data/tuan-${String(i+1).padStart(2,'0')}.js`),'phong-chu/BeVietnamPro-Regular.woff','phong-chu/BeVietnamPro-SemiBold.woff','phong-chu/BeVietnamPro-Bold.woff','icon/icon.svg','icon/icon-192.png','icon/icon-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(KHO).then(c=>c.addAll(TEP.map(t=>new Request(t,{cache:'no-cache'})))).then(()=>self.skipWaiting())));
+// Dọn kho cũ của app. Tiến độ học nằm ở localStorage nên không bị đụng tới.
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('vuon-thu-')&&x!==KHO).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
+ // Tin mới: có mạng thì lấy bản mới, mất mạng hoặc chờ quá 3 giây thì dùng bản đang có
+ if(u.pathname.endsWith('/data/tin-moi.js')){e.respondWith((async()=>{const c=await caches.open(KHO),cu=await c.match(e.request,{ignoreSearch:true});const moi=fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok)c.put(e.request,r.clone());return r});moi.catch(()=>{});if(!cu)return moi;return Promise.race([moi.then(r=>r.ok?r:cu).catch(()=>cu),new Promise(r=>setTimeout(()=>r(cu),3000))])})());return}
+ e.respondWith(caches.open(KHO).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request).catch(l=>{if(e.request.mode==='navigate')return caches.match('index.html');throw l})))});
