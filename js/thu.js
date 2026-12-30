@@ -3,7 +3,7 @@
 const H={
 svg_ca:{normal:`   ^\n><(((o>\n   v`,happy:`  °^ *\n><(((^>\n   v`,hungry:`   ^\n><(((o)\n   v`,sleep:`  z^\n><(((-)\n   v`},
 svg_meo:{normal:` /\\_/\\   )\n( o.o ) /\n /   \\_/\n | | | |`,happy:` /\\_/\\   )\n( ^.^ ) /\n /   \\_/\n | | | |`,hungry:` /\\_/\\\n( o.o )\n /   \\ )\n(___)_)`,sleep:`  |\\_,,,--,,_\nz/.,''-'   -. ;,_\n |,4- ) )-,_ \\ ''-'\n'---''(_/--'-'\\_)`},
-svg_cho:{normal:`   ∩ ∩\n (o.o)__  /\n  \\   __\\/\n  | | | |`,happy:`   ∩ ∩    *\n (^.^)_ /\n  \\   __\\/\n  | | | |`,hungry:`   ∩ ∩\n (o.o)__\n  \\   __\\\n  | | | |`,sleep:`  z Z\n   u u\n (-.-)___\n (_______)`},
+svg_cho:{normal:` ∩ ∩     \n(o.o)_ / \n \\   __\\ \n | | | | `,happy:` ∩ ∩    *\n(^.^)_ / \n \\   __\\ \n | | | | `,hungry:` ∩ ∩     \n(o.o)__  \n \\   __\\ \n | | | | `,sleep:`      z Z\n u u     \n(-.-)___ \n(_______)`},
 svg_tho:{normal:` (\\_/)\n (o.o)\no(")_(")o`,happy:` (\\_/) *\n (^.^)/\no(")_(")o`,hungry:` (\\_/)\n (o.o)\n (   )\n "   "`,sleep:` (\\_/) z\n (-.-)\n(___)___)`},
 svg_rua:{normal:`  _____\n~(__#__)o>\n //  \\\\`,happy:`  _____ *\n~(__#__)^>\n //  \\\\`,hungry:`  _____\n~(__#__)o\n /    \\`,sleep:`  _____ z\n~(__#__)\n ------`},
 svg_cua:{normal:` \\_/\\_/\n( o   o )\n /|\\|/\\`,happy:` \\_/\\_/ *\n( ^   ^ )\n /|\\|/\\`,hungry:`  _/\\_\n( o   o )\n /|\\|/\\`,sleep:`  _   _ z\n( -   - )\n /|\\|/\\`},
@@ -19,7 +19,7 @@ svg_rong:{normal:` ^ ^  /\\/\\\n(o.o)~~~~~~>\n "  "  "`,happy:` ^ ^  /\\/\\ *\n(
 svg_lan:{normal:`   /\n (o.o)~~\n /(   )~~\n  || ||`,happy:`   / *\n (^.^)~~\n /(   )~~\n  || ||`,hungry:`   /\n (o.o)~\n /(   )\n  || ||`,sleep:`   /   z\n (-.-)~~\n (_____)~~`},
 svg_phuong:{normal:`  \\|/\n  (o>\n//( )\\\\\n  vVv`,happy:`  \\|/ *\n  (^>\n//( )\\\\\n  vVv`,hungry:`   |\n  (o>\n /( )\\\n  vVv`,sleep:`  \\|/ z\n  (-<\n //( )\\\\\n  vVv`}
 };
-const LECH={svg_cho:[-20,0,0,0],svg_rua:[-14,-6,-14,-6],svg_vit:[-20,-10,0,0,0],svg_cao:[-32,-8,-4,-12]};
+const LECH={svg_rua:[-14,-6,-14,-6],svg_vit:[-20,-10,0,0,0],svg_cao:[-32,-8,-4,-12]};
 const RONG=6.9;// bề rộng 1 ký tự ở cỡ 11.5, đặt từng ký tự vào ô để máy nào cũng thẳng hàng
 VTC.hinhChu=function(id,tt){return (H[id]||H.svg_ca)[tt]||(H[id]||H.svg_ca).normal};
 VTC.veThu=function(id,tt,mau,ex={}){
@@ -30,7 +30,8 @@ VTC.veThu=function(id,tt,mau,ex={}){
  if(typeof ex.canh==='boolean')a=ex.canh?` \\(^>/\n  ( )\n  ^ ^`:`  (^>\n /( )\\\n  ^ ^`;
  if(ex.vay)a=ex.vay===1?` \\_/  \\_/\n ( ^  ^ )\n /|\\|/\\`:`  _/  \\_\n ( ^  ^ )\n /|\\|/\\`;
  const d=a.split('\n'),l=ex.nhayCao||ex.canh!==undefined?[]:LECH[id]||[],y0=d.length>=4?22:d.length===3?30:40;
- const t=d.map((s,i)=>{const c=[...s],x0=70+(l[i]||0)-c.length*RONG/2+RONG/2;const g=c.map((k,j)=>[k,x0+j*RONG]).filter(k=>k[0]!==' ');return g.length?`<text y="${(y0+i*13.6).toFixed(1)}" x="${g.map(k=>k[1].toFixed(1)).join(' ')}">${VTC.thoat(g.map(k=>k[0]).join(''))}</text>`:''}).join('');
+ const sao=k=>id==='svg_cho'&&k[0]==='*';// dấu * dính vào chóp đuôi chó
+ const t=d.map((s,i)=>{const c=[...s],x0=70+(l[i]||0)-c.length*RONG/2+RONG/2;const g=c.map((k,j)=>[k,x0+j*RONG]).filter(k=>k[0]!==' ');return g.length?`<text y="${g.map(k=>(y0+i*13.6+(sao(k)?6.5:0)).toFixed(1)).join(' ')}" x="${g.map(k=>(k[1]-(sao(k)?3:0)).toFixed(1)).join(' ')}">${VTC.thoat(g.map(k=>k[0]).join(''))}</text>`:''}).join('');
  return `<svg viewBox="0 0 140 90" style="color:${mau}" aria-hidden="true"><g text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700" font-family="JetBrains Mono,ui-monospace,Consolas,Menlo,monospace">${t}</g></svg>`};
 // nhà: bể cá, phòng khách, vườn đêm, rừng, đồng cỏ, bắc cực. Mở theo số bài đã xong.
 const n=(id,ten,tuan,can,a1,a2,bg,bd,gl)=>({id,ten,tuan,can,mau:{'--accent-1':a1,'--accent-2':a2,'--frame-bg':bg,'--frame-border':bd,'--frame-glow':gl}});
