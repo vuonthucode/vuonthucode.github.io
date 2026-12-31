@@ -279,3 +279,7 @@ dialog h2{font-size:18px;margin-bottom:8px;padding-right:40px}
 #man-choi .lam-luoi>.o{min-height:430px}.hep #man-choi .lam-luoi>.o{min-height:0}.hep #man-choi .may-in:not([hidden]){min-height:150px}
 /* nhãn ô code gọn một dòng trên điện thoại */
 .nhan>span:first-child{white-space:nowrap}.hep .nhan .hang{flex-wrap:nowrap}.hep .nhan .nut-nho{padding:7px 9px;font-size:12.5px;white-space:nowrap}
+
+/* Bước 4: nhắc lưu bản sao, tải trang về máy */
+.nhac-sao{flex-wrap:wrap;text-align:left}.nhac-sao>span:first-child{flex:1 1 220px}.nhac-sao .hang{gap:8px;flex-wrap:nowrap}#man-nhan .nhac-sao{margin:12px 0 0}
+#man-choi [data-tai]{margin-top:8px}

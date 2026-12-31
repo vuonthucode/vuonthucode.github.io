@@ -41,6 +41,9 @@ div:{de:'Là cái hộp trống để gom vài thứ lại, dùng khi không có
 link:{de:'Nối file CSS vào trang, viết trong phần `<head>`.',tu:'Trang tự nhận màu và cỡ chữ ghi trong file đó. Bản thân thẻ không hiện ra.',ma:'<link rel="stylesheet" href="style.css">',an:1,them:[['File style.css ở đâu ra?','Bạn tự tạo file này và cất trong cùng [[thumuc|thư mục]] với trang web. Máy tìm nó ở ngay cạnh trang, giống như tìm ảnh.']]},
 span:{de:'Bọc vài chữ trong câu để trang trí riêng bằng CSS.',tu:'Chưa có CSS thì không đổi gì. Chữ vẫn nằm cùng dòng.',ma:'<p>Giá chỉ <span style="color: crimson">25.000 đồng</span></p>'},
 b:{de:'Làm vài chữ nổi lên cho dễ nhìn, không mang ý quan trọng.',tu:'Chữ bên trong tự in đậm. Ý quan trọng thật thì dùng `<strong>`.',ma:'<p><b>Lớp vẽ</b> tối thứ Ba</p>'},
+'!DOCTYPE html':{de:'Báo cho trình duyệt đây là trang web kiểu hiện nay. Luôn là dòng đầu tiên của file.',tu:'Không hiện ra gì, và không có thẻ đóng. Thiếu nó thì trang có thể bị lệch.',ma:'<!DOCTYPE html>',an:1},
+html:{de:'Bọc cả trang, bên trong là `<head>` rồi tới `<body>`. Phần `lang="vi"` cho biết trang viết tiếng Việt.',tu:'Máy đọc chữ sẽ chọn đúng giọng Việt. Bản thân thẻ không hiện ra.',ma:'<html lang="vi">\n</html>',an:1},
+'meta charset="utf-8"':{de:'Dặn máy đọc chữ theo bảng chữ chung, có đủ dấu tiếng Việt. Viết trong phần `<head>`.',tu:'Chữ có dấu hiện đúng. Thiếu nó thì "Chào" có thể thành chữ lạ.',ma:'<meta charset="utf-8">',an:1},
 'meta name="viewport"':{de:'Dặn điện thoại hiện trang vừa bề ngang màn hình. Viết trong phần `<head>`.',tu:'Chữ có cỡ dễ đọc, không bị thu nhỏ như trang máy tính. Bản thân thẻ không hiện ra.',ma:'<meta name="viewport"\n  content="width=device-width, initial-scale=1">',an:1},
 script:{de:'Nối file JavaScript vào trang.',tu:'Máy đọc tới đây thì chạy code trong file đó. Bản thân thẻ không hiện ra.',ma:'<script src="app.js"></script>',an:1},
 br:{de:'Xuống dòng trong cùng một đoạn, như khi ghi địa chỉ hay lời thơ.',tu:'Chữ phía sau tự xuống dòng mới, không có khoảng trống thêm.',ma:'<p>Tiệm Mây<br>Mở cửa 8h</p>'}
@@ -50,4 +53,4 @@ br:{de:'Xuống dòng trong cùng một đoạn, như khi ghi địa chỉ hay l
 VTC.THE_PHU={t1b1:['strong','head','title','body'],t1b2:['h3','p'],t2b1:['form'],t2b2:['input type="email"','input type="tel"','input type="password"'],t2b3:['input type="radio"'],t2b5:['nav','section','div']};
 VTC.THE_BAI={t1b1:['p','strong','head','title','body'],t1b2:['h1','h2','h3','p'],t1b3:['img'],t1b4:['a'],t1b5:['ul','ol','li'],t1tt:['h1','h2','p','img','a','ul','ol','li'],
 t2b1:['form','label','input'],t2b2:['input type="number"','input type="date"','input type="email"','input type="tel"','input type="password"'],t2b3:['select','option','input type="radio"','input type="checkbox"'],t2b4:['form','button'],t2b5:['header','nav','main','section','footer','div'],t2tt:['header','main','form','label','input','select','option','button'],
-t3b1:['link'],t3b4:['span'],t4b3:['b'],t4b5:['meta name="viewport"'],t5b1:['script'],t10tt:['br']};
+t3b1:['link'],t3b4:['span'],t4b3:['b'],t4b5:['meta name="viewport"'],t5b1:['script'],t10tt:['br'],t11b1:['!DOCTYPE html','html','meta charset="utf-8"']};

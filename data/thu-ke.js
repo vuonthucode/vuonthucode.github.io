@@ -51,6 +51,7 @@ t10b2:["Người trông ghi lại đã làm gì, bạn đọc kỹ trước khi 
 t10b3:["Thử cho ăn đúng 0 bữa xem người trông có lúng túng không.","kiểm tra trường hợp đặc biệt"],
 t10b4:["Nhờ trông thú thì đưa chìa khoá chuồng, không đưa chìa khoá két.","bảo vệ thông tin riêng"],
 t10b5:["Người trông xem chuồng, nói định làm gì, bạn gật đầu rồi mới làm.","lập kế hoạch rồi mới sửa code"],
+t11b1:["Thú lớn rồi thì rời chuồng tập, ra khu vườn thật của riêng bạn.","trình soạn thảo và file trên máy"],
 w1:["Hộp dán nhãn \"chỉ đựng hạt\", bỏ nước vào là có người nhắc.","kiểu dữ liệu"],
 w2:["Máy đổ hạt ghi rõ: đưa vào số con, nhận ra số bát.","kiểu của tham số và kết quả"],
 w3:["Mẫu thẻ thú có ô tên và ô tuổi, thiếu một ô là chưa xong.","`type`"],

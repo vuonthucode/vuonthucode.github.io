@@ -2,7 +2,7 @@
 window.VTC=window.VTC||{};
 (function(){
 const KHOA='vtc1',NGAY=864e5;
-const moi=()=>({ban:1,xong:{},kyNang:{},dang:null,nhap:{},thu:[],on:{},cuoi:Date.now(),tuy:{tieng:true,nho:false,bot:'',dich:'',hd:{}}});
+const moi=()=>({ban:1,xong:{},kyNang:{},dang:null,nhap:{},thu:[],on:{},cuoi:Date.now(),tuy:{tieng:true,nho:false,bot:'',dich:'',hd:{},sao:0,saoHen:0}});
 const laObj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const so=(x,d=0)=>Number.isFinite(x)?x:d;
 const khoaSach=k=>/^[\w-]{1,40}$/.test(k)&&k!=='__proto__'&&k!=='constructor';
@@ -19,7 +19,7 @@ function sach(d){
     if(laObj(n.tich))for(const k of Object.keys(n.tich))if(/^\d{1,2}$/.test(k)&&n.tich[k])s.nhap[i].tich[k]=1}
   if(laObj(d.choi)){const c=d.choi,m=laObj(c.ma)?c.ma:{};s.choi={kieu:['web','py','sql','git'].includes(c.kieu)?c.kieu:'web',o:['html','css','js'].includes(c.o)?c.o:'html',ma:{}};for(const k of ['html','css','js','py','sql','git'])if(typeof m[k]==='string')s.choi.ma[k]=m[k].slice(0,20000)}
   s.cuoi=so(d.cuoi,Date.now());
-  if(laObj(d.tuy)){s.tuy.tieng=d.tuy.tieng!==false;s.tuy.nho=!!d.tuy.nho;s.tuy.bot=/^[A-Za-z]\w{3,31}$/.test(d.tuy.bot||'')?d.tuy.bot:'';s.tuy.dich=['web','tudong','dulieu','chua'].includes(d.tuy.dich)?d.tuy.dich:'';if(laObj(d.tuy.hd))for(const k of ['dau','vuon','hoc','lam','choi','nhan','bando'])if(d.tuy.hd[k])s.tuy.hd[k]=1}
+  if(laObj(d.tuy)){s.tuy.tieng=d.tuy.tieng!==false;s.tuy.nho=!!d.tuy.nho;s.tuy.sao=so(d.tuy.sao);s.tuy.saoHen=so(d.tuy.saoHen);s.tuy.bot=/^[A-Za-z]\w{3,31}$/.test(d.tuy.bot||'')?d.tuy.bot:'';s.tuy.dich=['web','tudong','dulieu','chua'].includes(d.tuy.dich)?d.tuy.dich:'';if(laObj(d.tuy.hd))for(const k of ['dau','vuon','hoc','lam','choi','nhan','bando'])if(d.tuy.hd[k])s.tuy.hd[k]=1}
   return s}
 let s,hong=false;
 // Tiến độ hỏng thì không ghi đè: cất nguyên bản hỏng sang khóa riêng, rồi lấy lại bản lưu của lần mở trước

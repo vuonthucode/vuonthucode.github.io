@@ -59,6 +59,7 @@ choi:[
  ['#man-choi .the-tab','Ba phần của trang','HTML là khung, CSS là phần nhìn, JavaScript là phần phản hồi. Cả ba chạy chung.'],
  ['#man-choi .soan','Ô viết code','Sửa thoải mái, hỏng cũng không sao. Kết quả tự đổi theo.'],
  ['#man-choi .lam-luoi>.o:nth-child(2)','Kết quả','Trang của bạn hiện ở đây. Con vật ở góc sẽ vui khi bạn bấm Chạy và code chạy được.'],
+ ['#man-choi [data-tai]','Tải trang về máy','Bấm để lấy trang của bạn thành file index.html. Mở được trên máy, không cần app.'],
  ['#man-choi [data-mau]','Về mẫu','Bấm để đưa ô này về code mẫu. Lỡ tay thì lấy lại được ngay.'],
  ['#man-choi [data-chay]','Chạy','Bấm để app soi lỗi giúp và báo sai ở dòng nào.']],
 nhan:[
@@ -79,8 +80,9 @@ bando:[
  ['#man-bando .tin','Một tin mới','Bấm tên tin để mở trang gốc bằng tiếng Anh.'],
  ['#man-bando .chon-dich','Mục tiêu của bạn','Bấm một ô để đổi. Học xong 12 tuần, app đưa bạn tới phần này trước.'],
  ['#man-bando [data-dau]','Xem lại 60 giây đầu','Bấm để làm lại màn sửa dòng code đầu tiên với con cá.'],
- ['#man-bando [data-luu]','Lưu bản sao','Bấm để tải tiến độ về máy thành một file. Nên làm thỉnh thoảng cho chắc.'],
+ ['#man-bando [data-luu]','Lưu bản sao','Bấm để tải tiến độ về máy thành một file, nằm trong thư mục Tải xuống. App sẽ nhắc khi có từ 3 bài chưa lưu.'],
  ['#man-bando [data-mo]','Mở bản sao','Bấm rồi chọn file đã lưu để lấy lại tiến độ, ví dụ khi đổi sang máy khác.'],
+ ['#man-bando [data-hoantac]','Quay lại','Lỡ mở nhầm bản sao thì bấm để lấy lại tiến độ trước đó.'],
  ['#man-bando [data-cai]','Cài ngay','Bấm để đưa app ra màn hình như một ứng dụng bình thường.'],
  ['#man-bando .dat-ten','Nối bot Telegram','Gõ tên bot của bạn rồi bấm Lưu. Cuối mỗi bài sẽ có nút nhờ bot nhắc ôn.'],
  ['#man-bando [data-ve]','Về vườn thú','Bấm để quay lại chơi với các con vật.']]};
