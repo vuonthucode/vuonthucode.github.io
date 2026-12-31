@@ -11,7 +11,7 @@ function mo(){if(dep)dep();const o=$('#man-choi'),c=s.choi=s.choi||{kieu:'web',o
  const con=s.thu[s.thu.length-1],l=VTC.loai(con?con.loai:'fish');
  o.innerHTML=`<div class="nha" role="group" aria-label="Chọn thứ muốn viết">${KIEU.map(([k,t])=>`<button class="chip" data-kieu="${k}" aria-pressed="${k===c.kieu}">${t}</button>`).join('')}</div>
  <p class="viec choi-loi">Ở đây không có đề và không chấm điểm. Bạn cứ sửa rồi xem điều gì xảy ra.</p>
- <div class="lam-luoi"><div class="oled o"><div class="nhan"><span>${web?'<span class="the-tab" role="group" aria-label="Chọn phần của trang">'+['html','css','js'].map(k=>`<button class="chip" data-o="${k}" aria-pressed="${k===loai}">${TEN[k]}</button>`).join('')+'</span>':'✏️ '+TEN[loai]}</span></div><div class="cho-soan"></div><p class="mo" style="font-size:14px">💡 Thử: ${thoat(THU[loai])}</p></div>
+ <div class="lam-luoi"><div class="oled o"><div class="nhan"><span>${web?'<span class="the-tab" role="group" aria-label="Chọn phần của trang">'+['html','css','js'].map(k=>`<button class="chip" data-o="${k}" aria-pressed="${k===loai}">${TEN[k]}</button>`).join('')+'</span>':'✏️ '+TEN[loai]}</span></div><div class="cho-soan"></div><p class="mo" style="font-size:14px">💡 Thử: ${thoat(THU[loai])}</p>${web?'<button class="nut-nho" data-tai>⬇️ Tải trang này về máy</button>':''}</div>
  <div class="oled o"><div class="nhan"><span>📺 Kết quả</span><span class="ban-choi"><span class="ca-nho" aria-hidden="true"></span><span class="ban-noi"></span></span></div><div class="ket ${web?'':'an'}"></div><div class="may-in" aria-live="polite"></div></div></div>
  <div class="thanh-duoi"><div class="tra" aria-live="polite"></div><div class="hang"><button class="phu" data-ky>🔣 Ký hiệu</button><button class="phu" data-mau>↺ Về mẫu</button><button class="chinh" data-chay>▶ Chạy</button></div></div>`;
  const khung=$('.ket',o),mi=$('.may-in',o),tra=$('.tra',o),ten=con?con.ten:'Cá';let hen,hen2,dang=0,lap=false;
@@ -27,9 +27,30 @@ function mo(){if(dep)dep();const o=$('#man-choi'),c=s.choi=s.choi||{kieu:'web',o
   if(d!==dang||r.bo)return;if(r.loi){if(r.loi.lap)lap=true;if(bam||r.loi.lap){if(bam)VTC.keu('sai');gop({...r.loi,o:web?'JavaScript':''})}return}
   if(bam){VTC.go=0;VTC.keu('vui',l.id);thu('happy','anim-happy','Chạy được rồi!')}}
  $('[data-chay]',o).onclick=()=>chay(true);sd.o.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();chay(true)}});
+ const tai=$('[data-tai]',o);if(tai)tai.onclick=taiTrang;
  $('[data-ky]',o).onclick=()=>VTC.moKy([lay(loai)],loai);
  $('[data-mau]',o).onclick=()=>{if((c.ma[loai]??MAU[loai])===MAU[loai])return VTC.bao('Ô này đang là mẫu rồi.');const cu=c.ma[loai];sd.dat(MAU[loai]);tra.innerHTML='<div class="gop goi">Đã đưa về mẫu. <button class="phu" data-lui>Lấy lại code của mình</button></div>';$('[data-lui]',tra).onclick=()=>sd.dat(cu)};
  $$('[data-kieu]',o).forEach(b=>b.onclick=()=>{c.kieu=b.dataset.kieu;VTC.luu();mo()});$$('[data-o]',o).forEach(b=>b.onclick=()=>{c.o=b.dataset.o;VTC.luu();mo()});
  dep=()=>{clearTimeout(hen);clearTimeout(hen2);dang++;$$('iframe',khung).forEach(x=>x._bo&&x._bo())};chay(false)}
-VTC.choi={mo,roi(){if(dep)dep();dep=null;VTC.luu()},MAU,NAP};
+// một file index.html chạy được ngay trên máy: gộp cả ba ô, ảnh có sẵn của app cũng nằm luôn trong file
+function trang(){const c=s.choi.ma,l=k=>c[k]??MAU[k];return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trang của mình</title>
+  <style>
+${l('css').replace(/<\/(style)/gi,'<\\/$1')}
+  </style>
+</head>
+<body>
+${VTC.thayAnh(l('html'))}
+<script>
+${l('js').replace(/<\/(script)/gi,'<\\/$1')}
+</`+`script>
+</body>
+</html>
+`}
+function taiTrang(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([trang()],{type:'text/html'}));a.download='index.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);VTC.bao('Đang tải index.html vào thư mục Tải xuống. Bấm đúp vào file để mở, không cần mạng.')}
+VTC.choi={trang,mo,roi(){if(dep)dep();dep=null;VTC.luu()},MAU,NAP};
 })();

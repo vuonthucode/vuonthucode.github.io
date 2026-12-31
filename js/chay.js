@@ -25,6 +25,7 @@ const anToan=s=>s.replace(/<\/(script)/gi,'<\\/$1').replace(/<!--/g,'<\\!--');
 const gacHtml=s=>s.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi,(_,a,b,c)=>a+VTC.gacVong(b)+c).replace(/(\son\w+\s*=\s*)("([^"]*)"|'([^']*)')/gi,(_,a,b,c,d)=>a+b[0]+VTC.gacVong(c??d??'')+b[0]);
 // Ảnh mẫu có sẵn trong khu cách ly (vẽ bằng SVG)
 const a=(n,b)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" width="160" height="110"><rect width="160" height="110" rx="10" fill="${n}"/>${b}</svg>`);
+VTC.thayAnh=s=>thayAnh(s);
 VTC.ANH={'meo.svg':a('#fde68a','<path d="M50 45l8-24 16 14h14l16-14 8 24v22a31 26 0 0 1-62 0z" fill="#f97316"/><circle cx="70" cy="56" r="4"/><circle cx="92" cy="56" r="4"/><path d="M76 68q5 5 10 0" stroke="#000" fill="none" stroke-width="2"/>'),
 'banh-mi.svg':a('#fef3c7','<ellipse cx="80" cy="60" rx="58" ry="24" fill="#d97706"/><path d="M45 50l12 16M68 44l12 18M92 44l12 18" stroke="#fde68a" stroke-width="5"/>'),
 'ca-phe.svg':a('#e0f2fe','<path d="M45 40h58v28a22 22 0 0 1-22 22H67a22 22 0 0 1-22-22z" fill="#78350f"/><path d="M103 46h10a10 10 0 0 1 0 22h-10" fill="none" stroke="#78350f" stroke-width="6"/><path d="M62 30q-5-7 0-14M82 30q-5-7 0-14" stroke="#64748b" fill="none" stroke-width="4"/>'),
@@ -62,7 +63,7 @@ let dem=0;
 VTC.chayMa=function(o){return new Promise(async xong=>{
  const so=++dem+'-'+Math.random().toString(36).slice(2);let than='',js='',pre='',bien='';const loai=o.loai;let loiDich=null;
  try{
- if(loai==='html')than=thayAnh(gacHtml(o.ma));
+ if(loai==='html'){than=thayAnh(gacHtml(o.ma));/* file CSS nằm cạnh trang: gọi đúng tên thì mới có màu */const tep=(o.nap||{}).tep;if(tep)than=than.replace(/<link\b[^>]*\bhref\s*=\s*["']?([\w.-]+)["']?[^>]*>/gi,(m,t)=>typeof tep[t]==='string'?m+`<style>${tep[t]}</style>`:m)}
  else if(loai==='css'){than=thayAnh(o.html||'');pre=`<style>${o.ma.replace(/<\/(style)/gi,'<\\/$1')}</style>`}
  else if(loai==='js'){than=thayAnh(o.html||'');js=o.ma}
  else if(loai==='ts'||loai==='tsx'){await VTC.nap('js/may/ts.js');than='<div id="root"></div>';const k=VTC.may.ts(o.ma,loai==='tsx');if(k.loi)loiDich=k.loi;js=k.js;if(loai==='tsx')bien=`(${VTC.may.reactNho.toString()})();`}
