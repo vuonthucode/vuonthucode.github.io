@@ -17,8 +17,9 @@ function sach(d){
   s.nhap={};if(laObj(d.nhap))for(const i of Object.keys(d.nhap))if(khoaSach(i)&&laObj(d.nhap[i])){const n=d.nhap[i];s.nhap[i]={buoc:Math.max(1,Math.min(5,so(n.buoc,1)|0)),ma:{},goi:{},xem:{},tich:{},doan:Number.isInteger(n.doan)?n.doan:null};
     for(const k of ['sua','viet']){if(laObj(n.ma)&&typeof n.ma[k]==='string')s.nhap[i].ma[k]=n.ma[k].slice(0,20000);if(laObj(n.goi))s.nhap[i].goi[k]=Math.max(0,Math.min(3,so(n.goi[k])|0));if(laObj(n.xem)&&n.xem[k])s.nhap[i].xem[k]=1}
     if(laObj(n.tich))for(const k of Object.keys(n.tich))if(/^\d{1,2}$/.test(k)&&n.tich[k])s.nhap[i].tich[k]=1}
+  if(laObj(d.choi)){const c=d.choi,m=laObj(c.ma)?c.ma:{};s.choi={kieu:['web','py','sql','git'].includes(c.kieu)?c.kieu:'web',o:['html','css','js'].includes(c.o)?c.o:'html',ma:{}};for(const k of ['html','css','js','py','sql','git'])if(typeof m[k]==='string')s.choi.ma[k]=m[k].slice(0,20000)}
   s.cuoi=so(d.cuoi,Date.now());
-  if(laObj(d.tuy)){s.tuy.tieng=d.tuy.tieng!==false;s.tuy.nho=!!d.tuy.nho;s.tuy.bot=/^[A-Za-z]\w{3,31}$/.test(d.tuy.bot||'')?d.tuy.bot:'';s.tuy.dich=['web','tudong','dulieu','chua'].includes(d.tuy.dich)?d.tuy.dich:'';if(laObj(d.tuy.hd))for(const k of ['dau','vuon','hoc','lam','nhan','bando'])if(d.tuy.hd[k])s.tuy.hd[k]=1}
+  if(laObj(d.tuy)){s.tuy.tieng=d.tuy.tieng!==false;s.tuy.nho=!!d.tuy.nho;s.tuy.bot=/^[A-Za-z]\w{3,31}$/.test(d.tuy.bot||'')?d.tuy.bot:'';s.tuy.dich=['web','tudong','dulieu','chua'].includes(d.tuy.dich)?d.tuy.dich:'';if(laObj(d.tuy.hd))for(const k of ['dau','vuon','hoc','lam','choi','nhan','bando'])if(d.tuy.hd[k])s.tuy.hd[k]=1}
   return s}
 let s,hong=false;
 // Tiến độ hỏng thì không ghi đè: cất nguyên bản hỏng sang khóa riêng, rồi lấy lại bản lưu của lần mở trước
@@ -38,6 +39,7 @@ VTC.gopS=function(a,b){a=sach(a);b=sach(b);const g=sach(a);
   // mỗi bài chỉ tặng 1 con: trùng bài thì giữ con đang có trên máy này
   const tu=new Set(g.thu.map(t=>t.tu)),id=new Set(g.thu.map(t=>t.id));for(const t of b.thu)if(!tu.has(t.tu)&&!id.has(t.id))g.thu.push(t);
   for(const i in b.nhap)if(!g.nhap[i]||b.nhap[i].buoc>g.nhap[i].buoc)g.nhap[i]=b.nhap[i];
+  if(!g.choi&&b.choi)g.choi=b.choi;
   if(!g.dang)g.dang=b.dang;return g};
 // ôn sau 1, 3, 7, 14 ngày
 const NHIP=[1,3,7,14];

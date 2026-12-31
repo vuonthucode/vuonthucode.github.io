@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Vườn Thú Code</title>
 <meta name="description" content="Học lập trình web từ con số 0, mỗi bài 5 phút, nuôi thú bằng code.">
 <meta name="theme-color" content="#060b0f">
@@ -48,10 +48,12 @@ addEventListener('error',function(e){var t=e.target,d=document;if(!t||t===window
   </section>
   <div class="kinh khung-may">
     <div class="dong-dau"><span class="cham"></span><span id="nhan-nha" class="ma"></span><span id="nhan-phai" class="ma mo"></span></div>
+    <div id="chon-lam" class="nha" role="group" aria-label="Học theo bài hay chơi tự do" hidden><button class="chip" data-di="lam">📘 Bài đang học</button><button class="chip" data-di="choi">🎡 Sân chơi tự do</button></div>
     <section id="man-dau" class="man"></section>
     <section id="man-vuon" class="man"></section>
     <section id="man-hoc" class="man"></section>
     <section id="man-lam" class="man"></section>
+    <section id="man-choi" class="man"></section>
     <section id="man-nhan" class="man"></section>
     <section id="man-bando" class="man"></section>
   </div>
@@ -62,6 +64,8 @@ addEventListener('error',function(e){var t=e.target,d=document;if(!t||t===window
 <script src="data/muc-luc.js"></script>
 <script src="data/the.js"></script>
 <script src="data/o-dau.js"></script>
+<script src="data/thu-ke.js"></script>
+<script src="data/ky-hieu.js"></script>
 <script src="data/tin-moi.js"></script>
 <script src="js/tieng.js"></script>
 <script src="js/thu.js"></script>
@@ -70,6 +74,7 @@ addEventListener('error',function(e){var t=e.target,d=document;if(!t||t===window
 <script src="js/chay.js"></script>
 <script src="js/soan.js"></script>
 <script src="js/hoc.js"></script>
+<script src="js/choi.js"></script>
 <script src="js/bando.js"></script>
 <script src="js/bat-dau.js"></script>
 <script src="js/huong-dan.js"></script>

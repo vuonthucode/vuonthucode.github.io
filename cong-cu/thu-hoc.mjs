@@ -2,7 +2,7 @@
 import {moChrome,mayChu} from './trinh-duyet.mjs';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import vm from 'node:vm';import {GOC} from './trinh-duyet.mjs';
 const phan=process.argv[2]||'het',c=await moChrome(),m=await mayChu();const ra=[];const T=(n,ok,them='')=>{ra.push([n,!!ok,them]);if(!ok)console.log('  CHƯA:',n,them)};
 const VTC={bai(o){this[o.id]=o}};for(const f of fs.readdirSync(GOC+'/data'))if(/^(tuan|nga)-/.test(f))vm.runInNewContext(fs.readFileSync(GOC+'/data/'+f,'utf8'),{VTC});
-const gieo=st=>`if(!localStorage.vtc1)localStorage.vtc1=${JSON.stringify(JSON.stringify(st))}`;
+const gieo=st=>`if(window===top&&!localStorage.vtc1)localStorage.vtc1=${JSON.stringify(JSON.stringify(st))}`;
 const go=async(t,x)=>{await t.js(`(()=>{const e=document.querySelector('#man-lam textarea');e.focus();e.select()})()`);if(x)await t.g('Input.insertText',{text:x});else await t.g('Input.dispatchKeyEvent',{type:'keyDown',key:'Delete',code:'Delete',windowsVirtualKeyCode:46});await t.nghi(60)};
 const cho=async(t,m,ms=6000)=>{const h=Date.now()+ms;let v;while(Date.now()<h){v=await t.js(m);if(v)return v;await t.nghi(70)}return v};
 const tra=t=>cho(t,`(()=>{const e=document.querySelector('#man-lam .tra .gop');return e&&!document.querySelector('#man-lam .chinh').disabled?e.className+'|'+e.innerText:''})()`,7000);

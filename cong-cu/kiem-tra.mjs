@@ -11,7 +11,7 @@ await t.js(`window.__kq=null;window.__loi=null;(async()=>{
   const soi=loai==='html'?VTC.soiHtml(ma):loai==='css'?VTC.soiCss(ma):null;return{ok:!r.loi&&!soi&&r.kq.length===(dat||ex.het||r.kq.every(x=>x.ok)?ex.kiem.length:-1)&&r.kq.every(x=>x.ok),r,soi}};
  const viec=[];const dem={};
  for(const m of VTC.MUC)for(const[id,ten,loaiB]of m.bai){const b=VTC.B[id],L=x=>hong.push(id+': '+x);if(!b){L('chưa có bài');continue}if(b.ten!==ten)L('tên lệch mục lục');
-  if(cau(b.nhin)>2)L('phần Nhìn dài '+cau(b.nhin)+' câu');if(!b.hinh&&!b.chay)L('thiếu hình');if(!b.lam)L('thiếu câu "làm được gì"');if(!b.nguon||!b.nguon.length)L('thiếu nguồn');if(!b.on||b.on.length<2)L('thiếu câu ôn');if(!b.ly)L('thiếu Hiểu kỹ hơn');
+  if(cau(b.nhin)>2)L('phần Nhìn dài '+cau(b.nhin)+' câu');if(!b.hinh&&!b.chay)L('thiếu hình');if(!['t','d'].includes(loaiB)&&!b.noi&&!VTC.THU_KE[id])L('thiếu ví dụ thú cưng');if(!b.lam)L('thiếu câu "làm được gì"');if(!b.nguon||!b.nguon.length)L('thiếu nguồn');if(!b.on||b.on.length<2)L('thiếu câu ôn');if(!b.ly)L('thiếu Hiểu kỹ hơn');
   for(const k of VTC.THE_BAI[id]||[]){const x=VTC.THE[k];if(!x)L('sổ tay thiếu thẻ '+k);else for(const f of['de','tu'])if(cau(x[f])>2)L('thẻ '+k+' dài');for(const[a,v]of x&&x.them||[])if(cau(v)>2)L('mục "'+a+'" dài')}
   for(const[a,v]of VTC.O_DAU[id]||[])if(cau(v)>3)L('mục "'+a+'" dài '+cau(v)+' câu');
   for(const[a,v]of b.ly||[])if(cau(v)>3)L('mục "'+a+'" dài '+cau(v)+' câu');if(b.doan&&cau(b.doan.giai)>2)L('giải thích Đoán dài');
@@ -20,6 +20,9 @@ await t.js(`window.__kq=null;window.__loi=null;(async()=>{
   for(const f of['nhin','lam'])if(/[—!]/.test(b[f]))L('có dấu lạ trong '+f);
   try{if(b.hinh)b.hinh(VTC.h);else{const g=document.createElement('div');VTC.chayDong(g,b.chay)}}catch(e){L('hình lỗi '+e.message)}
   for(const k of['sua','viet']){const ex=b[k];if(!ex)continue;const loai=ex.loai||b.loai;if(cau(ex.viec)>3)L(k+' đề dài');if((ex.goi||[]).length!==2)L(k+' cần 2 gợi ý');
+   // tầng 1 chỉ hướng nghĩ, không có code. Tầng 2 chỉ chỗ sửa. Cả hai không được chép sẵn một dòng của đáp án
+   if(/\`[^\`]*[<>(){}=;][^\`]*\`/.test(ex.goi[0]))L(k+' gợi ý 1 đã lộ code');for(const g of ex.goi){if(cau(g.replace(/[?]/g,'.'))>3)L(k+' gợi ý dài');for(const x of ex.dap.split('\\n').map(x=>x.trim()))if(x.length>11&&loai!=='chu'&&!(ex.code||'').includes(x)&&g.includes(x))L(k+' gợi ý lộ dòng đáp án: '+x)}
+   {const K=VTC.KY[loai];if(K)for(const x of new Set(ex.dap.replace(/"[^"\\n]*"|'[^'\\n]*'/g,'').replace(/>[^<{]+</g,loai==='html'?'><':'$&').match(/[!-,.\\/:-@[-^\`{-~]/g)||[]))if(!Object.keys(K).some(q=>q.includes(x)))L(k+' ký hiệu chưa có lời giải: '+x)}
    viec.push(async()=>{const r=await chayMot(ex,loai,ex.dap,true);if(!r.ok)L(k+' ĐÁP ÁN CHƯA ĐẠT: '+JSON.stringify(r.soi||r.r.loi||(r.r.kq||[]).filter(x=>!x.ok)));else dem[id]=(dem[id]||0)+1});
    viec.push(async()=>{const r=await chayMot(ex,loai,ex.code||'');if(r.ok)L(k+' code ban đầu lại được tính đúng')});
    if(ex.code)viec.push(async()=>{const r=await chayMot(ex,loai,'');if(r.ok)L(k+' ô trống lại được tính đúng')})}

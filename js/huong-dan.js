@@ -28,26 +28,39 @@ vuon:[
 hoc:[
  ['#man-hoc .buoc','Các bước của một bài','Mỗi bài đi từ trái sang phải. Ô sáng là bước bạn đang làm, ô có ✓ là đã xong.'],
  ['#man-hoc .huy','Bạn đang ở bài nào','Dòng này ghi tuần, số bài và tên bài.'],
+ ['#man-hoc .muc-tieu','Mục tiêu của bài','Mỗi bài chỉ có một việc. Học xong là bạn làm được đúng việc này.'],
  ['#man-hoc .hinh-bai','Hình minh họa','Nhìn hình trước để đoán ý, rồi đọc câu ngay bên dưới.'],
  ['#man-hoc .cau','Ý chính của bài','Chỉ một hai câu ngắn. Đây là phần cần nhớ nhất.'],
  ['#man-hoc .cau .tu','Từ gạch chân chấm','Đây là từ mới. Bấm vào để xem cách đọc và nghĩa.'],
+ ['#man-hoc [data-ky]','Ký hiệu này là gì','Bấm để xem từng dấu trong đoạn code đọc là gì và dùng để làm gì.'],
  ['#man-hoc .chon','Chọn câu bạn đoán','Bấm một câu, app giải thích ngay. Đoán chưa đúng không bị trừ gì.'],
  ['#man-hoc .chinh','Sang bước sau','Xem xong thì bấm nút to này. Nếu nút đang mờ, bạn cần chọn một câu trước đã.'],
+ ['#man-hoc .thu-ke','Ví dụ với thú cưng','Đọc chuyện con vật trước cho dễ hình dung, rồi mới tới tên gọi thật trong code.'],
  ['#man-hoc .the-day:not(.the-day~.the-day)','Khung giải thích thêm','Khung 🏷 nói thẻ dùng để làm gì. Khung 📂 nói file hay thư mục trong bài từ đâu ra.'],
  ['#man-hoc details.ly:last-child','Hiểu kỹ hơn','Phần lý thuyết đầy đủ nằm ở đây. Bấm vào dòng này để mở ra, bấm lần nữa để đóng.']],
 lam:[
+ ['#chon-lam','Học theo bài hoặc chơi tự do','Bài đang học thì có đề và được chấm. Sân chơi thì muốn gõ gì cũng được, không ai chấm.'],
  ['#man-lam .buoc','Các bước của một bài','Ô sáng là bước bạn đang làm. Ở đây bạn sẽ tự tay gõ code.'],
  ['#man-lam .viec','Đề bài','Việc cần làm nằm ở dòng này. Đọc kỹ rồi hãy gõ.'],
  ['#man-lam .soan','Ô viết code','Bấm vào ô rồi gõ. Số bên trái là số dòng, khi có lỗi app sẽ chỉ đúng dòng đó.'],
  ['#man-lam .phim','Phím ký tự khó gõ','Bấm để thêm nhanh các dấu như < > / mà bàn phím điện thoại hay giấu.'],
+ ['#man-lam [data-ky]','Ký hiệu','Bấm để xem mỗi dấu trong bài đọc là gì và dùng để làm gì.'],
  ['#man-lam [data-lai]','Viết lại','Bấm để đưa ô code về như lúc đầu. Phần bạn đã gõ trong ô sẽ mất.'],
  ['#man-lam .lam-luoi>.o:nth-child(2)','Kết quả','Code của bạn chạy ra gì thì hiện ở đây. Gõ xong chờ một chút là nó tự đổi.'],
- ['#man-lam [data-goi]','Gợi ý','Bí thì bấm. Hai lần đầu là gợi ý, lần thứ ba mới là đáp án.'],
+ ['#man-lam [data-goi]','Gợi ý','Bấm lần một để có hướng nghĩ, lần hai để biết sửa chỗ nào. Lần ba mới là bài mẫu.'],
  ['#man-lam [data-chay]','Chạy thử','Gõ xong thì bấm để app chấm. Chưa đúng thì app chỉ chỗ cần sửa, bạn thử bao nhiêu lần cũng được.'],
  ['#man-lam .nhieu-chu','Ô trả lời','Viết câu trả lời bằng lời của bạn, chừng 2 đến 3 câu.'],
  ['#man-lam .ds-tich','Danh sách việc','Làm xong việc nào thì tích ô của việc đó. Tích đủ thì nút bên dưới mới sáng.'],
  ['#man-lam .chinh:not([data-chay])','Nút hoàn thành','Làm xong phần trên thì bấm nút này để đi tiếp.'],
  ['#man-lam .sau-the','Xem lại lý thuyết','Quên thì mở các khung này ra đọc lại, không cần quay về Bài học.']],
+choi:[
+ ['#chon-lam','Đang ở Sân chơi','Bấm Bài đang học để quay lại bài. Code ở sân chơi vẫn được giữ.'],
+ ['#man-choi .nha','Chọn thứ muốn viết','Trang web, Python, SQL hay Git đều có mẫu chạy sẵn.'],
+ ['#man-choi .the-tab','Ba phần của trang','HTML là khung, CSS là phần nhìn, JavaScript là phần phản hồi. Cả ba chạy chung.'],
+ ['#man-choi .soan','Ô viết code','Sửa thoải mái, hỏng cũng không sao. Kết quả tự đổi theo.'],
+ ['#man-choi .lam-luoi>.o:nth-child(2)','Kết quả','Trang của bạn hiện ở đây. Con vật ở góc sẽ vui khi bạn bấm Chạy và code chạy được.'],
+ ['#man-choi [data-mau]','Về mẫu','Bấm để đưa ô này về code mẫu. Lỡ tay thì lấy lại được ngay.'],
+ ['#man-choi [data-chay]','Chạy','Bấm để app soi lỗi giúp và báo sai ở dòng nào.']],
 nhan:[
  ['#man-nhan .ve-thu','Bạn nhỏ mới','Đây là con vật bạn được tặng vì học xong bài. Nó đã ở sẵn trong vườn.'],
  ['#man-nhan .dat-ten','Đặt tên','Gõ tên vào ô rồi bấm Đặt tên. Sau này đổi lại trong Vườn thú cũng được.'],
@@ -95,7 +108,7 @@ function mo(m){if(lop)return;const c=(BUOC[m]||[]).filter(([q])=>!q||thay(q));if
  lop.onkeydown=e=>{if(e.key==='Escape')buoc('bo');else if(e.key==='ArrowRight')buoc('toi');else if(e.key==='ArrowLeft')buoc('lui');else return;e.preventDefault()};
  addEventListener('scroll',dat,true);addEventListener('resize',dat);ve();if(document.fonts)document.fonts.ready.then(dat)}
 // Lần đầu tới màn hình nào thì tự chỉ màn hình đó. Bài tải chậm nên chờ tới khi có nội dung.
-const CO={vuon:'.canh .thu',hoc:'#man-hoc .chinh',lam:'#man-lam .chinh',nhan:'#man-nhan .ve-thu',bando:'#svg-map-12weeks'};let hen;
+const CO={vuon:'.canh .thu',hoc:'#man-hoc .chinh',lam:'#man-lam .chinh',choi:'#man-choi .chinh',nhan:'#man-nhan .ve-thu',bando:'#svg-map-12weeks'};let hen;
 VTC.huongDan={mo:()=>mo(VTC.man),dong,BUOC,
  tuMo(m){clearTimeout(hen);if(lop)dong();if(!CO[m]||s.tuy.hd[m]||window.VTC_KHONG_HD)return;let n=0;const thu=()=>{if(VTC.man!==m||lop)return;if(thay(CO[m])&&!$('#hop').open&&!document.hidden)mo(m);else if(n++<40)hen=setTimeout(thu,250)};hen=setTimeout(thu,450)}};
 $('#nut-huong').onclick=()=>mo(VTC.man);

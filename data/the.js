@@ -46,6 +46,8 @@ script:{de:'Nối file JavaScript vào trang.',tu:'Máy đọc tới đây thì 
 br:{de:'Xuống dòng trong cùng một đoạn, như khi ghi địa chỉ hay lời thơ.',tu:'Chữ phía sau tự xuống dòng mới, không có khoảng trống thêm.',ma:'<p>Tiệm Mây<br>Mở cửa 8h</p>'}
 };
 // Bài nào giới thiệu thẻ nào
+// thẻ đi kèm, không phải mục tiêu chính của bài: gập lại để mỗi bài chỉ tập trung một việc
+VTC.THE_PHU={t1b1:['strong','head','title','body'],t1b2:['h3','p'],t2b1:['form'],t2b2:['input type="email"','input type="tel"','input type="password"'],t2b3:['input type="radio"'],t2b5:['nav','section','div']};
 VTC.THE_BAI={t1b1:['p','strong','head','title','body'],t1b2:['h1','h2','h3','p'],t1b3:['img'],t1b4:['a'],t1b5:['ul','ol','li'],t1tt:['h1','h2','p','img','a','ul','ol','li'],
 t2b1:['form','label','input'],t2b2:['input type="number"','input type="date"','input type="email"','input type="tel"','input type="password"'],t2b3:['select','option','input type="radio"','input type="checkbox"'],t2b4:['form','button'],t2b5:['header','nav','main','section','footer','div'],t2tt:['header','main','form','label','input','select','option','button'],
 t3b1:['link'],t3b4:['span'],t4b3:['b'],t4b5:['meta name="viewport"'],t5b1:['script'],t10tt:['br']};
