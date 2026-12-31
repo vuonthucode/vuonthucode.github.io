@@ -9,6 +9,8 @@ const nhap=id=>s.nhap[id]=s.nhap[id]||{buoc:1,ma:{},goi:{},xem:{},tich:{},doan:n
 const keTiep=()=>{for(const m of MUC)for(const b of m.bai)if(!s.xong[b[0]])return b[0];return MUC[0].bai[0][0]};
 VTC.keTiep=keTiep;
 const hienTai=()=>{const d=s.dang&&s.dang.id;return d&&chua(d)?d:keTiep()};
+// nút Bắt đầu học: bài đang dở thì học tiếp đúng chỗ, xong rồi thì sang bài sau
+VTC.baiHienTai=()=>{const d=hienTai();return s.xong[d]?keTiep():d};VTC.hocNgay=()=>VTC.hocBai(VTC.baiHienTai());
 const cacBuoc=b=>[1,b.doan&&2,b.sua&&3,4,5].filter(Boolean);
 const TEN={1:'Nhìn',2:'Đoán',3:'Sửa',4:'Tự viết',5:'Nhận thú'};
 function thanhBuoc(b,n){return `<div class="buoc" aria-label="Bước ${TEN[n]}">${cacBuoc(b).map(k=>`<span class="${k===n?'dang':k<n?'xong':''}">${k<n?'✓ ':''}${k===4&&(b.duan||b.noi)?(b.duan?'Làm thật':'Trả lời'):TEN[k]}</span>`).join('')}</div>`}
@@ -93,7 +95,7 @@ function hoanThanh(b){const t=VTC.timBai(b.id);if(!s.xong[b.id]){s.xong[b.id]=Da
 let henVe=[];
 async function moNhan(){const o=$('#man-nhan');henVe.forEach(clearTimeout);henVe=[];
  const dsX=Object.keys(s.xong).sort((a,b)=>s.xong[b]-s.xong[a]),id=vuaXong?vuaXong.id:dsX[0];
- if(!id||!chua(id)){o.innerHTML='<div class="oled the"><span class="huy vang">Chưa có thú mới</span><p class="cau">Làm xong một bài là có một bạn nhỏ tới ở.</p></div><button class="chinh">Học 5 phút</button>';$('.chinh',o).onclick=()=>VTC.di('hoc');return}
+ if(!id||!chua(id)){o.innerHTML='<div class="oled the"><span class="huy vang">Chưa có thú mới</span><p class="cau">Làm xong một bài là có một bạn nhỏ tới ở.</p></div><button class="chinh">▶ Bắt đầu học 5 phút</button>';$('.chinh',o).onclick=()=>VTC.di('hoc');return}
  let b;try{b=await VTC.layBai(id)}catch(e){return loiNap(o)}
  const t=s.thu.find(x=>x.tu===id)||VTC.tangThu(id,b.hiem).t,l=VTC.loai(t.loai),moi=vuaXong&&vuaXong.moi;vuaXong=null;
  const kt=keTiep(),het=s.xong[kt];
