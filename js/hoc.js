@@ -6,7 +6,9 @@ const MUC=VTC.MUC,chua=id=>MUC.find(m=>m.bai.some(b=>b[0]===id));
 VTC.timBai=id=>{const m=chua(id);return m&&{m,b:m.bai.find(b=>b[0]===id),i:m.bai.findIndex(b=>b[0]===id)}};
 VTC.layBai=async id=>{const m=chua(id);if(!m)throw 0;if(!VTC.B[id])await VTC.nap('data/'+m.file);return VTC.B[id]};
 const nhap=id=>s.nhap[id]=s.nhap[id]||{buoc:1,ma:{},goi:{},xem:{},tich:{},doan:null};
-const keTiep=()=>{for(const m of MUC)for(const b of m.bai)if(!s.xong[b[0]])return b[0];return MUC[0].bai[0][0]};
+// xong 12 tuần thì vào ngả người học đã chọn trước
+const theoDich=()=>[...MUC].sort((a,b)=>(a.nga?a.nga===s.tuy.dich?1:2:0)-(b.nga?b.nga===s.tuy.dich?1:2:0));
+const keTiep=()=>{for(const m of theoDich())for(const b of m.bai)if(!s.xong[b[0]])return b[0];return MUC[0].bai[0][0]};
 VTC.keTiep=keTiep;
 const hienTai=()=>{const d=s.dang&&s.dang.id;return d&&chua(d)?d:keTiep()};
 // nút Bắt đầu học: bài đang dở thì học tiếp đúng chỗ, xong rồi thì sang bài sau

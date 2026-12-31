@@ -4,6 +4,11 @@ const {$,$$}=VTC,s=VTC.s;
 const ds=a=>`<ul>${a.map(([t,c])=>`<li><b>${t}</b>: ${c}</li>`).join('')}</ul>`;
 // mỗi bước: [chỗ cần chỉ, tên, lời giải thích]. Chỗ nào không có trên màn hình thì tự bỏ qua.
 const BUOC={
+dau:[
+ ['#man-dau .dong-code','Dòng code','Hai đầu là thẻ, ở giữa là chữ. Bấm vào chữ rồi gõ câu bạn thích.'],
+ ['#man-dau .ca-noi','Con cá','Bạn đổi chữ thì cá nói theo ngay. Trang web thật cũng hiện chữ theo cách này.'],
+ ['#man-dau [data-chu]','Câu có sẵn','Ngại gõ thì bấm vào đây, app điền giúp bạn.'],
+ ['#man-dau .chon-dich','Mục tiêu','Bấm một ô là chọn xong. Sau này đổi trong Bản đồ, mục Cài đặt.']],
 vuon:[
  ['','Chào bạn tới Vườn Thú Code','Mình chỉ bạn từng khu vực, từng nút trước khi học nhé. Mất chừng 1 phút, lúc nào cũng xem lại được.'],
  ['#tab','5 màn hình của app','Bấm tên nào thì mở màn hình đó.'+ds([['Vườn thú','nơi các con vật ở, bạn chơi với chúng tại đây'],['Bài học','xem hình, đọc ngắn, rồi đoán thử'],['Thực hành','tự gõ code và xem kết quả'],['Nhận thú','xong bài thì đón và đặt tên cho thú'],['Bản đồ','xem mình học tới đâu, chọn bài, cài đặt']])],
@@ -59,6 +64,8 @@ bando:[
  ['#man-bando .ds-bai','Danh sách bài','Bấm một bài để vào học. ✅ là đã xong, 🏆 là thử thách, 🛠 là dự án.'],
  ['#man-bando .ds','Việc bạn đã làm được','Mỗi dòng là một bài bạn tự viết đúng mà không xem đáp án.'],
  ['#man-bando .tin','Một tin mới','Bấm tên tin để mở trang gốc bằng tiếng Anh.'],
+ ['#man-bando .chon-dich','Mục tiêu của bạn','Bấm một ô để đổi. Học xong 12 tuần, app đưa bạn tới phần này trước.'],
+ ['#man-bando [data-dau]','Xem lại 60 giây đầu','Bấm để làm lại màn sửa dòng code đầu tiên với con cá.'],
  ['#man-bando [data-luu]','Lưu bản sao','Bấm để tải tiến độ về máy thành một file. Nên làm thỉnh thoảng cho chắc.'],
  ['#man-bando [data-mo]','Mở bản sao','Bấm rồi chọn file đã lưu để lấy lại tiến độ, ví dụ khi đổi sang máy khác.'],
  ['#man-bando [data-cai]','Cài ngay','Bấm để đưa app ra màn hình như một ứng dụng bình thường.'],
@@ -90,6 +97,6 @@ function mo(m){if(lop)return;const c=(BUOC[m]||[]).filter(([q])=>!q||thay(q));if
 // Lần đầu tới màn hình nào thì tự chỉ màn hình đó. Bài tải chậm nên chờ tới khi có nội dung.
 const CO={vuon:'.canh .thu',hoc:'#man-hoc .chinh',lam:'#man-lam .chinh',nhan:'#man-nhan .ve-thu',bando:'#svg-map-12weeks'};let hen;
 VTC.huongDan={mo:()=>mo(VTC.man),dong,BUOC,
- tuMo(m){clearTimeout(hen);if(lop)dong();if(s.tuy.hd[m]||window.VTC_KHONG_HD)return;let n=0;const thu=()=>{if(VTC.man!==m||lop)return;if(thay(CO[m])&&!$('#hop').open&&!document.hidden)mo(m);else if(n++<40)hen=setTimeout(thu,250)};hen=setTimeout(thu,450)}};
+ tuMo(m){clearTimeout(hen);if(lop)dong();if(!CO[m]||s.tuy.hd[m]||window.VTC_KHONG_HD)return;let n=0;const thu=()=>{if(VTC.man!==m||lop)return;if(thay(CO[m])&&!$('#hop').open&&!document.hidden)mo(m);else if(n++<40)hen=setTimeout(thu,250)};hen=setTimeout(thu,450)}};
 $('#nut-huong').onclick=()=>mo(VTC.man);
 })();

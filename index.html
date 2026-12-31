@@ -10,18 +10,25 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon/icon-192.png">
+<script>
+// File nào của app tải hỏng thì ẩn phần dở dang và hiện ngay trang dự phòng
+addEventListener('error',function(e){var t=e.target,d=document;if(!t||t===window||window.VTC_XONG||(t.tagName!=='SCRIPT'&&t.tagName!=='LINK')||/tin-moi|icon|manifest/.test(t.src||t.href))return;
+ window.VTC_HONG=1;var an=function(){var p=d.getElementById('du-phong');if(!p)return;p.className+=' ngay';p.hidden=false;d.getElementById('tab').hidden=true;d.querySelector('.phai').hidden=true;d.querySelector('.khung-may').hidden=true;d.getElementById('dp-ly-do').textContent='App tải chưa đủ, thường do mạng yếu. Bạn bấm Tải lại nhé.'};
+ d.readyState==='loading'?d.addEventListener('DOMContentLoaded',an):an()},true);
+</script>
 <link rel="stylesheet" href="css/app.css">
+<noscript><style>#du-phong{animation:none!important;visibility:visible!important}#tab,.phai,.khung-may,#dp-ly-do{display:none!important}</style></noscript>
 </head>
 <body>
 <a class="nhay" href="#may">Tới nội dung</a>
 <header class="dau kinh">
   <div class="ten-app"><span class="ma neon">&gt;&lt;((o&gt;</span><b>Vườn Thú Code</b></div>
   <nav id="tab" aria-label="Các màn hình">
-    <button data-man="vuon">Vườn thú</button>
-    <button data-man="hoc">Bài học</button>
-    <button data-man="lam">Thực hành</button>
-    <button data-man="nhan">Nhận thú</button>
-    <button data-man="bando">Bản đồ</button>
+    <button data-man="vuon">Vườn thú<small>chơi với thú</small></button>
+    <button data-man="hoc">Bài học<small>xem, đoán</small></button>
+    <button data-man="lam">Thực hành<small>gõ code</small></button>
+    <button data-man="nhan">Nhận thú<small>quà cuối bài</small></button>
+    <button data-man="bando">Bản đồ<small>chọn bài</small></button>
   </nav>
   <div class="phai">
     <button id="nut-huong" class="nut-nho" aria-label="Xem hướng dẫn màn hình này">❔ <span>Hướng dẫn</span></button>
@@ -30,8 +37,18 @@
   </div>
 </header>
 <main id="may" class="may" tabindex="-1">
+  <section id="du-phong" class="kinh">
+    <h1>Học lập trình web từ con số 0</h1>
+    <p>Mỗi bài chừng 5 phút: xem hình, đoán thử, rồi tự gõ code. Xong một bài thì có thêm một con vật về ở trong vườn của bạn.</p>
+    <ul><li>12 tuần: HTML, CSS, JavaScript, Git, làm việc cùng AI</li><li>Miễn phí, không cần đăng nhập, không thu thập dữ liệu</li><li>Chạy trên điện thoại và máy tính, mất mạng vẫn học được</li></ul>
+    <p id="dp-ly-do">App đang mở. Nếu chờ quá 10 giây mà vẫn thấy trang này, bạn bấm Tải lại.</p>
+    <noscript><p><b>Trình duyệt của bạn đang tắt JavaScript</b>, là phần giúp trang web chạy được. Bạn vào cài đặt trình duyệt, bật JavaScript rồi bấm Tải lại.</p></noscript>
+    <a class="chinh" href="index.html">↻ Tải lại</a>
+    <p class="mo">Tiến độ học nằm trên máy bạn, tải lại không làm mất.</p>
+  </section>
   <div class="kinh khung-may">
     <div class="dong-dau"><span class="cham"></span><span id="nhan-nha" class="ma"></span><span id="nhan-phai" class="ma mo"></span></div>
+    <section id="man-dau" class="man"></section>
     <section id="man-vuon" class="man"></section>
     <section id="man-hoc" class="man"></section>
     <section id="man-lam" class="man"></section>
@@ -41,7 +58,6 @@
 </main>
 <div id="bao" role="status" aria-live="polite"></div>
 <dialog id="hop"><div id="hop-ruot"></div></dialog>
-<noscript>App cần JavaScript để chạy.</noscript>
 <script src="js/luu.js"></script>
 <script src="data/muc-luc.js"></script>
 <script src="data/the.js"></script>
@@ -55,6 +71,7 @@
 <script src="js/soan.js"></script>
 <script src="js/hoc.js"></script>
 <script src="js/bando.js"></script>
+<script src="js/bat-dau.js"></script>
 <script src="js/huong-dan.js"></script>
 <script src="js/app.js"></script>
 </body>
