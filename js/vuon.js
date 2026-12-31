@@ -121,13 +121,13 @@ function veThe(){const co=VTC.LOAI.filter(l=>s.thu.some(t=>t.loai===l.id)).lengt
 function veThongBao(){const h=VTC.denHan(),o=$('.bao-vuon',man);
  o.innerHTML=(ngu&&ds.length?`<div class="on-moi"><span>Bạn về rồi! Các bạn nhỏ đang ngủ chờ bạn.</span><button class="phu" data-day>☀️ Đánh thức</button></div>`:'')+(h.length?`<div class="on-moi"><span>Có ${Math.min(3,h.length)} câu ôn, chừng 30 giây. Xong thì cả vườn được ăn.</span><button class="phu" data-on>Ôn ngay</button></div>`:'')}
 VTC.vuon={
- mo(){mo=true;const n=VTC.NHA.find(x=>x.id===nha);if(n&&!VTC.nhaMo(nha))nha='all';if(!man)khoi();VTC.mauNha(nha);veNha();doCo();dungCanh();veThe();veThongBao()},
+ mo(){mo=true;const n=VTC.NHA.find(x=>x.id===nha);if(n&&!VTC.nhaMo(nha))nha='all';if(!man)khoi();VTC.mauNha(nha);veNha();doCo();dungCanh();veThe();veThongBao();const t=VTC.timBai(VTC.baiHienTai());$('.hoc-ngay small',man).textContent=`${t.m.nga?t.m.ten:'Tuần '+t.m.tuan} • ${t.b[1]}`},
  dong(){mo=false;chay()},co:()=>{if(mo)doCo()},
  anTiec(){ds.forEach((p,i)=>setTimeout(()=>{p.t.an=Date.now();if(p.tt==='sleep')p.tt='normal';const n=p.l.nut.find(x=>x[1]==='moi');thaMoi(p,n?n[2]:'🍪')},i*140));VTC.luu()},
  chon(id){chon=id;nha='all'},
  xem:()=>({ds,W,H,w,h,nha,chon,raf,ngu})};
 function khoi(){man=$('#man-vuon');ngu=VTC.vangMat>2*864e5;
- man.innerHTML=`<div class="bao-vuon"></div><div class="nha" role="group" aria-label="Chọn nơi ở"></div><div class="vuon-luoi"><div class="trai"><div class="oled"><div class="bang-ten"></div><div class="canh"></div><div class="tt">${[['normal','Bình thường'],['happy','Vui'],['hungry','Đói'],['sleep','Ngủ']].map(t=>`<button class="chip" data-tt="${t[0]}">${t[1]}</button>`).join('')}</div></div><div class="hang nut-choi"></div></div><div class="oled canh-phai"><div class="dau-nho"><span class="ma dem"></span><span>Bấm để chơi</span></div><div class="luoi-thu"></div></div></div><button class="chinh" data-hoc>Học 5 phút</button>`;
+ man.innerHTML=`<button class="chinh hoc-ngay" data-hoc><b>▶ Bắt đầu học 5 phút</b><small></small></button><div class="bao-vuon"></div><div class="nha" role="group" aria-label="Chọn nơi ở"></div><div class="vuon-luoi"><div class="trai"><div class="oled"><div class="bang-ten"></div><div class="canh"></div><div class="tt">${[['normal','Bình thường'],['happy','Vui'],['hungry','Đói'],['sleep','Ngủ']].map(t=>`<button class="chip" data-tt="${t[0]}">${t[1]}</button>`).join('')}</div></div><div class="hang nut-choi"></div></div><div class="oled canh-phai"><div class="dau-nho"><span class="ma dem"></span><span>Bấm để chơi</span></div><div class="luoi-thu"></div></div></div>`;
  canh=$('.canh',man);
  canh.addEventListener('click',v=>{if(v.target.closest('.thu'))return;const p=dangChon();if(!p)return;if(p.tt==='sleep')return thucDay();const n=p.l.nut.find(x=>x[1]==='moi');if(n){const r=canh.getBoundingClientRect();thaMoi(p,n[2],v.clientX-r.left,v.clientY-r.top)}});
  man.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const d=b.dataset,p=dangChon();
@@ -138,6 +138,6 @@ function khoi(){man=$('#man-vuon');ngu=VTC.vangMat>2*864e5;
   else if(d.tt&&p){xoaHen(p);p.ex={};p.ban=0;p.lang=0;p.tt=d.tt;ve(p);if(d.tt==='happy')VTC.keu('vui',p.l.id);bangTen()}
   else if('ngu' in d){if(p.tt==='sleep')thucDay();else{xoaHen(p);p.ex={};p.ban=0;p.lang=0;p.tt='sleep';ve(p);fx(p,'z Z z');bangTen()}}
   else if('ten' in d)VTC.hoiTen(p.t,()=>{ve(p);bangTen();veThe()});
-  else if('day' in d)thucDay();else if('on' in d)VTC.moOn();else if('hoc' in d)VTC.di('hoc')})}
+  else if('day' in d)thucDay();else if('on' in d)VTC.moOn();else if('hoc' in d)VTC.hocNgay()})}
 VTC.hoiTen=function(t,xong){const h=VTC.hop(`<h2>Đặt tên cho bạn nhỏ</h2><form class="dat-ten"><input class="o-chu" maxlength="16" aria-label="Tên con vật" autocomplete="off"><button class="phu">Lưu tên</button></form>`);const i=$('input',h);i.value=t.ten;i.select();$('form',h).onsubmit=v=>{v.preventDefault();t.ten=i.value.trim().slice(0,16)||VTC.loai(t.loai).ten;VTC.luu();VTC.dongHop();xong()}};
 })();

@@ -2,7 +2,7 @@
 window.VTC=window.VTC||{};
 (function(){
 const KHOA='vtc1',NGAY=864e5;
-const moi=()=>({ban:1,xong:{},kyNang:{},dang:null,nhap:{},thu:[],on:{},cuoi:Date.now(),tuy:{tieng:true,nho:false,bot:''}});
+const moi=()=>({ban:1,xong:{},kyNang:{},dang:null,nhap:{},thu:[],on:{},cuoi:Date.now(),tuy:{tieng:true,nho:false,bot:'',hd:{}}});
 const laObj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const so=(x,d=0)=>Number.isFinite(x)?x:d;
 const khoaSach=k=>/^[\w-]{1,40}$/.test(k)&&k!=='__proto__'&&k!=='constructor';
@@ -18,7 +18,7 @@ function sach(d){
     for(const k of ['sua','viet']){if(laObj(n.ma)&&typeof n.ma[k]==='string')s.nhap[i].ma[k]=n.ma[k].slice(0,20000);if(laObj(n.goi))s.nhap[i].goi[k]=Math.max(0,Math.min(3,so(n.goi[k])|0));if(laObj(n.xem)&&n.xem[k])s.nhap[i].xem[k]=1}
     if(laObj(n.tich))for(const k of Object.keys(n.tich))if(/^\d{1,2}$/.test(k)&&n.tich[k])s.nhap[i].tich[k]=1}
   s.cuoi=so(d.cuoi,Date.now());
-  if(laObj(d.tuy)){s.tuy.tieng=d.tuy.tieng!==false;s.tuy.nho=!!d.tuy.nho;s.tuy.bot=/^[A-Za-z]\w{3,31}$/.test(d.tuy.bot||'')?d.tuy.bot:''}
+  if(laObj(d.tuy)){s.tuy.tieng=d.tuy.tieng!==false;s.tuy.nho=!!d.tuy.nho;s.tuy.bot=/^[A-Za-z]\w{3,31}$/.test(d.tuy.bot||'')?d.tuy.bot:'';if(laObj(d.tuy.hd))for(const k of ['vuon','hoc','lam','nhan','bando'])if(d.tuy.hd[k])s.tuy.hd[k]=1}
   return s}
 let s,hong=false;
 try{s=sach(JSON.parse(localStorage.getItem(KHOA)))}catch(e){s=sach(null)}

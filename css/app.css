@@ -223,3 +223,20 @@ dialog h2{font-size:18px;margin-bottom:8px;padding-right:40px}
 .the-doi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.the-doi>div{min-width:0}.the-doi small{display:block;color:#6ee7b7;font-size:12px;margin-bottom:4px}.the-doi .khoi-ma{margin-top:0}.the-an{border:1px dashed rgba(255,255,255,.25);border-radius:12px;padding:12px;font-size:14px}
 .hep .the-doi{grid-template-columns:1fr}
 .the-them{margin-top:12px;border-left:3px solid #fbbf24;padding-left:12px}.the-them h4{margin:10px 0 2px;font-size:14px;color:#fde68a}.the-them .khoi-ma{margin-top:6px}
+
+/* Nút học ở đầu Vườn thú */
+.hoc-ngay{margin:0 auto 14px;width:100%;padding:12px 20px;display:grid;gap:1px;justify-items:center}.hoc-ngay b{font-size:20px;font-weight:800}.hoc-ngay small{font-size:13px;font-weight:600;opacity:.85}
+@media (max-width:640px){#nut-tieng span{display:none}.phai .nut-nho{padding:8px 10px}}
+/* Bong bóng hướng dẫn */
+#huong-dan{position:fixed;inset:0;z-index:60}
+.soi{position:fixed;border:3px solid #fef08a;border-radius:16px;box-shadow:0 0 0 200vmax rgba(0,0,0,.72),0 0 22px rgba(254,240,138,.6);transition:left .25s,top .25s,width .25s,height .25s;pointer-events:none}
+.bong{position:fixed;width:min(360px,calc(100vw - 20px));max-height:calc(100dvh - 16px);background:#fffbeb;color:#1c1917;border-radius:20px;padding:14px 16px 16px;box-shadow:0 14px 44px rgba(0,0,0,.6)}
+.bong h2{font-size:18px;margin:8px 0 4px;outline:none}.loi-bong{font-size:15px}.loi-bong ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px}
+.mui{position:absolute;width:20px;height:20px;background:#fffbeb;transform:translate(-50%,-50%) rotate(45deg);border-radius:4px}
+.dau-bong,.hang-bong{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative}.hang-bong{margin-top:12px;justify-content:flex-end}
+.bong .huy.vang{background:#fde68a;border-color:#d97706;color:#713f12;font-size:12px}.bong .nut-nho{background:none;border-color:transparent;color:#57534e;text-decoration:underline}
+.bong .phu{background:#fff;border-color:#a8a29e;color:#1c1917}.bong .dam{background:#047857;border-color:#047857;color:#fff}.bong .dam:hover{background:#065f46}.bong :focus-visible{outline-color:#0369a1}
+@media (prefers-reduced-motion:reduce){.soi{transition:none}}
+/* giữ con vật nằm trong khung vườn, không nổi lên trên bong bóng */
+.canh{isolation:isolate}
+@media (max-width:430px){.ten-app .ma{display:none}}

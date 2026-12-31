@@ -10,9 +10,9 @@ let dang='';
 VTC.di=(m,...a)=>{const cu=dang;dang=m;if(cu==='vuon'&&m!=='vuon')VTC.vuon.dong();if((cu==='hoc'||cu==='lam')&&VTC.hoc.roi)VTC.hoc.roi();
  $$('.man').forEach(x=>x.classList.toggle('hien',x.id==='man-'+m));$$('#tab button').forEach(b=>b.dataset.man===m?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  ({vuon:VTC.vuon.mo,hoc:VTC.hoc.moHoc,lam:VTC.hoc.moLam,nhan:VTC.hoc.moNhan,bando:VTC.bando.mo})[m](...a);
- if(cu){scrollTo(0,0)}VTC.man=m;$('#nhan-phai').textContent=`${VTC.soXong()} bài • ${s.thu.length} thú`};
+ if(cu){scrollTo(0,0)}VTC.man=m;$('#nhan-phai').textContent=`${VTC.soXong()} bài • ${s.thu.length} thú`;VTC.huongDan.tuMo(m)};
 $('#tab').onclick=e=>{const b=e.target.closest('button');if(b)VTC.di(b.dataset.man)};
-function nutTieng(){const b=$('#nut-tieng');b.textContent=s.tuy.tieng?'🔊 Tiếng':'🔇 Tắt tiếng';b.setAttribute('aria-pressed',!s.tuy.tieng);b.setAttribute('aria-label',s.tuy.tieng?'Đang bật tiếng, bấm để tắt':'Đang tắt tiếng, bấm để bật')}
+function nutTieng(){const b=$('#nut-tieng');b.innerHTML=s.tuy.tieng?'🔊 <span>Tiếng</span>':'🔇 <span>Tắt tiếng</span>';b.setAttribute('aria-pressed',!s.tuy.tieng);b.setAttribute('aria-label',s.tuy.tieng?'Đang bật tiếng, bấm để tắt':'Đang tắt tiếng, bấm để bật')}
 $('#nut-tieng').onclick=()=>{s.tuy.tieng=!s.tuy.tieng;VTC.luu();nutTieng();VTC.keu('chao','fish')};
 function nutKhung(){may.classList.toggle('nho',s.tuy.nho);$('#nut-khung').textContent=s.tuy.nho?'📱 Điện thoại':'🖥️ Máy tính'}
 $('#nut-khung').onclick=()=>{s.tuy.nho=!s.tuy.nho;VTC.luu();nutKhung()};
