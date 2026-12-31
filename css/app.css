@@ -257,3 +257,25 @@ dialog h2{font-size:18px;margin-bottom:8px;padding-right:40px}
 .duoc{width:100%;max-width:480px}.duoc .gop{margin:0;text-align:left}#man-dau>.hang{margin-top:12px}
 .chon-dich{display:grid;gap:8px;width:100%;max-width:520px}.chon-dich button{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06)}.chon-dich button:hover{background:rgba(255,255,255,.12)}.chon-dich button[aria-pressed=true]{border-color:#34d399;background:rgba(52,211,153,.2)}.chon-dich b,.chon-dich small{display:block}.chon-dich small{font-size:13.5px;opacity:.85}
 .dich{font-size:12px;color:#fef08a;white-space:nowrap}
+
+/* Bước 3: mục tiêu, thú kể chuyện, ký hiệu, thanh nút, sân chơi */
+.muc-tieu{font-size:15px;max-width:480px;color:#d1fae5}.muc-tieu b{color:#fef08a}
+.thu-ke{border:1px solid rgba(254,240,138,.35);background:rgba(250,204,21,.08);border-radius:12px;padding:12px 14px;max-width:560px;width:100%;margin:0 auto;display:grid;gap:6px;font-size:15px}.thu-ke small{opacity:.8}.thu-ke b{color:#fef08a}
+.the-phu{border-top:1px solid rgba(255,255,255,.1);padding:0}.the-phu>summary{cursor:pointer;padding:11px 14px;font-size:14px;color:#a7f3d0}
+.ky-ds{margin:0;display:grid;gap:2px}.ky-ds>div{padding:9px 0;border-top:1px solid rgba(255,255,255,.12)}.ky-ds dt{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.ky-ds dt code{font-size:17px;padding:2px 9px}.ky-ds dt span{font-size:13.5px;opacity:.8}.ky-ds dd{margin:4px 0 0;font-size:15px}
+/* thanh nút luôn thấy được khi cuộn, lời góp ý hiện ngay trên nút */
+.thanh-duoi{position:sticky;bottom:var(--ban-phim,0px);z-index:5;margin:12px -8px 0;padding:10px 8px max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#07120f 14px);display:grid;gap:8px}
+.thanh-duoi .hang{flex-wrap:nowrap;gap:8px}.thanh-duoi .chinh{margin:0;flex:0 1 320px;min-width:0;padding:13px 16px;font-size:17px;white-space:nowrap}.thanh-duoi .phu{flex:none}
+.thanh-duoi .tra{max-height:38vh;max-height:38dvh;overflow:auto;border-radius:12px;background:#07120f}.thanh-duoi .gop{margin:0}
+[inert] .thanh-duoi{position:static}
+.soan textarea{scroll-margin-bottom:90px}
+#chon-lam{margin-bottom:10px}
+.hep .buoc{flex-wrap:nowrap;gap:3px}.hep .buoc span{padding:3px 6px;font-size:11.5px;white-space:nowrap}
+.the-tab{display:flex;gap:4px}.the-tab .chip{font-family:'Be Vietnam Pro',sans-serif}
+.ban-choi{display:flex;align-items:center;gap:8px}.ca-nho{width:66px;height:42px;display:block}.ca-nho svg{width:100%;height:100%;overflow:visible}.ban-noi{font-family:'Be Vietnam Pro',sans-serif}
+.hep .choi-loi{margin-bottom:8px;font-size:15px}
+@media (max-width:400px){.thanh-duoi .phu{padding:10px 11px;font-size:13.5px}#man-choi .thanh-duoi .chinh{padding:13px 10px}}
+/* giữ sẵn chỗ để nút Chạy không nhảy khi kết quả hiện ra */
+#man-choi .lam-luoi>.o{min-height:430px}.hep #man-choi .lam-luoi>.o{min-height:0}.hep #man-choi .may-in:not([hidden]){min-height:150px}
+/* nhãn ô code gọn một dòng trên điện thoại */
+.nhan>span:first-child{white-space:nowrap}.hep .nhan .hang{flex-wrap:nowrap}.hep .nhan .nut-nho{padding:7px 9px;font-size:12.5px;white-space:nowrap}

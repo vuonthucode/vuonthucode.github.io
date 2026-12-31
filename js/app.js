@@ -7,11 +7,15 @@ VTC.dongHop=()=>{if(hop.open)hop.close()};
 hop.addEventListener('click',e=>{if(e.target===hop){const r=hop.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)VTC.dongHop()}});
 VTC.mauNha=id=>{const n=VTC.NHA.find(x=>x.id===id)||VTC.NHA[0];for(const k in n.mau)document.documentElement.style.setProperty(k,n.mau[k]);$('#nhan-nha').textContent=id==='all'?'CẢ VƯỜN':`${n.ten.toUpperCase()} • TUẦN ${n.tuan}`};
 let dang='';
-VTC.di=(m,...a)=>{const cu=dang;dang=m;if(cu==='dau')VTC.batDau.roi();if(cu==='vuon'&&m!=='vuon')VTC.vuon.dong();if((cu==='hoc'||cu==='lam')&&VTC.hoc.roi)VTC.hoc.roi();
- $$('.man').forEach(x=>x.classList.toggle('hien',x.id==='man-'+m));$$('#tab button').forEach(b=>b.dataset.man===m?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- ({dau:VTC.batDau.mo,vuon:VTC.vuon.mo,hoc:VTC.hoc.moHoc,lam:VTC.hoc.moLam,nhan:VTC.hoc.moNhan,bando:VTC.bando.mo})[m](...a);
+VTC.di=(m,...a)=>{const cu=dang;dang=m;if(cu==='dau')VTC.batDau.roi();if(cu==='choi')VTC.choi.roi();if(cu==='vuon'&&m!=='vuon')VTC.vuon.dong();if((cu==='hoc'||cu==='lam')&&VTC.hoc.roi)VTC.hoc.roi();
+ $$('.man').forEach(x=>x.classList.toggle('hien',x.id==='man-'+m));$$('#tab button').forEach(b=>b.dataset.man===(m==='choi'?'lam':m)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ const cl=$('#chon-lam');cl.hidden=m!=='lam'&&m!=='choi';$$('button',cl).forEach(b=>b.setAttribute('aria-pressed',b.dataset.di===m));
+ ({dau:VTC.batDau.mo,vuon:VTC.vuon.mo,hoc:VTC.hoc.moHoc,lam:VTC.hoc.moLam,choi:VTC.choi.mo,nhan:VTC.hoc.moNhan,bando:VTC.bando.mo})[m](...a);
  if(cu){scrollTo(0,0)}VTC.man=m;$('#nhan-phai').textContent=`${VTC.soXong()} bài • ${s.thu.length} thú`;VTC.huongDan.tuMo(m)};
 $('#tab').onclick=e=>{const b=e.target.closest('button');if(b)VTC.di(b.dataset.man)};
+$('#chon-lam').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.di!==VTC.man)VTC.di(b.dataset.di)};
+// iPhone: bàn phím ảo đè lên trang, nên nâng thanh nút lên đúng phần bị che
+if(window.visualViewport){const v=visualViewport,nang=()=>document.documentElement.style.setProperty('--ban-phim',v.scale>1.05?'0px':Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+'px');v.addEventListener('resize',nang);v.addEventListener('scroll',nang)}
 function nutTieng(){const b=$('#nut-tieng');b.innerHTML=s.tuy.tieng?'🔊 <span>Tiếng</span>':'🔇 <span>Tắt tiếng</span>';b.setAttribute('aria-pressed',!s.tuy.tieng);b.setAttribute('aria-label',s.tuy.tieng?'Đang bật tiếng, bấm để tắt':'Đang tắt tiếng, bấm để bật')}
 $('#nut-tieng').onclick=()=>{s.tuy.tieng=!s.tuy.tieng;VTC.luu();nutTieng();VTC.keu('chao','fish')};
 function nutKhung(){may.classList.toggle('nho',s.tuy.nho);$('#nut-khung').textContent=s.tuy.nho?'📱 Điện thoại':'🖥️ Máy tính'}
