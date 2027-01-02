@@ -54,6 +54,12 @@ function BEN_TRONG(P){
   chu:q=>{const e=typeof q==='string'?document.querySelector(q):q;return e?e.textContent.trim():''},src:e=>e&&(e.dataset.src||e.getAttribute('src'))||'',
   bam:q=>{const e=typeof q==='string'?document.querySelector(q):q;if(!e)return false;e.click();return true},
   go:(q,v)=>{const e=document.querySelector(q);if(!e)return false;e.value=v;for(const n of['input','change'])e.dispatchEvent(new Event(n,{bubbles:true}));return true},
+  /* nhãn có chữ và nối đúng ô; mọi nhãn trong trang đều nối được vào một ô */
+  nhan:e=>!!e&&[...(e.labels||[])].some(l=>l.textContent.trim()),noiHet:()=>[...document.querySelectorAll('label')].every(l=>l.control),
+  /* địa chỉ trang web đầy đủ: có https:// và có tên miền */
+  mien:e=>{const u=(e&&e.getAttribute('href')||'').trim();if(!/^https?:\/\/[^\s\/]/i.test(u)||/\s/.test(u))return'';try{const h=new URL(u).hostname;return/^[^.]+(\.[^.]+)*\.[^.]{2,}$/.test(h)?h:''}catch(e){return''}},
+  /* các nhóm nằm trong @media của đúng phần CSS người học viết, không lẫn CSS của đề hay của app */
+  media:()=>{let ds=[];try{const s=new CSSStyleSheet();s.replaceSync(P.ma);ds=[s]}catch(e){ds=[...document.styleSheets]}const ra=[];for(const s of ds){let r=[];try{r=[...s.cssRules]}catch(e){continue/* file ngoài bị trình duyệt chặn đọc thì bỏ qua */}for(const m of r)if(m.media)ra.push({dk:m.conditionText||m.media.mediaText,nhom:[...m.cssRules].filter(k=>k.selectorText).map(k=>({chon:k.selectorText.split(',').map(x=>x.trim()),style:k.style}))})}return ra},
   so:t=>{const m=String(t).replace(/(\d)[.,](?=\d{3}\b)/g,'$1').match(/-?\d+(\.\d+)?/g);return m?m.map(Number):[]},co:(...a)=>log.some(d=>a.every(x=>d.includes(x)))};
  window.__T=T;
  window.__cham=async(ds)=>{await new Promise(r=>setTimeout(r,P.doi||30));/* đợi khung hiện ra thật rồi mới đo, kẻo mọi kích thước đều là 0 */for(let i=0;i<120&&!(innerWidth>0&&document.documentElement.getBoundingClientRect().width>0);i++)await new Promise(r=>setTimeout(r,25));T.kq=window.__kq;const kq=[];for(const[f,m]of ds){let ok=false;if(!(loi&&!P.loiVan))try{t0=0;ok=!!await f(T)}catch(e){ok=false}kq.push({ok,m});if(!ok&&!P.het)break}gui('xong',{kq,loi})};
